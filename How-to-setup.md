@@ -20,7 +20,7 @@ Changes like these include but are not limited to :
 Entirely nuke your materialsystem/stdshaders/ folder and bring over everything from this repositories stdshaders/ folder.
 If you are on Mapbase : These Shaders can do everything Mapbase Shaders can do **and more**. I defined fallback Shadernames for SDK_ Shaders so this should cause no conflicts once replaced.
 * **This is made to be a total replacement of Mapbase Shaders!**
-### If you just want LUX_ Shaders :
+### If you just want Shaders :
 Compile the Game_Shader_DX9.dll, by compiling the solution file of your repository that includes the 'Shaders' Project and you are done!
 If you are unsure how to do this...
 Maybe you shouldn't start with Shaders! Maybe Start with [THIS](https://developer.valvesoftware.com/wiki/Source_SDK_2013) first...
