@@ -2,7 +2,9 @@ LUX_LightmappedGeneric is the replacement for the SDK_LightmappedGeneric Shader.
 For easy writing we will refer to LightmappedGeneric as LMG.<br>
 It is primarily for the use on Brushes, although it can be applied to Displacements as well.
 
+***
 ## Disclaimer
+### __Difference to Stock LightmappedGeneric__
 LUX LMG serves a different purpose than the original LMG Shader.<br>
 We've got to cover a little bit of the original History here, to get a more clear image about how things operate(d).<br>
 
@@ -18,10 +20,19 @@ But in Dx9, it just calls the LightmappedGeneric Functions instead..<br>
 So in reality, in DX9, there is no true WorldVertexTransition Shader anymore, its all handled in LightmappedGeneric.<br>
 "It's all LightmappedGeneric❓"👨‍🚀 🔫👨‍🚀 "Always has been".
 
-Additionally Valves LightmappedGeneric Shader handled the [$DistanceAlpha](https://developer.valvesoftware.com/wiki/$distancealpha) Feature [See Valves Paper about it!](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)<br>
+This is not the case on LUX. LUX_LightmappedGeneric is specifically meant to only handle Brushes.<br>
+Although it can be applied to Displacements, it doesn't support any Displacement specific functionality.<br>
+> [!IMPORTANT]
+> Stock Consistency:<br>
+> Using $BaseTexture2 or $BumpMap2, causes the Shader to automatically route to LUX_WorldVertexTransition instead!<br>
+> Some Stock and Custom VMT's use the LightmappedGeneric Shader for Displacement Features instead of WorldVertexTransition<br>
+> This accounts for that, so no existing Material should be broken because of this change.<br>
+
+### Previously supported Features are now handled elsewhere
+Valves LightmappedGeneric Shader handles the [$DistanceAlpha](https://developer.valvesoftware.com/wiki/$distancealpha) Feature [See Valves Paper about it!](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)<br>
 And the [$BumpMask](https://developer.valvesoftware.com/wiki/$bumpmap) Feature as well which is only really used on the Hazardous Soup in the Canals Chapter..<br>
 
-The Reasons above are _a few_ of the Reasons why the Stock LightmappedGeneric Shader is so severly limited in Functionality<br>
+The Features above are _a few_ of the Reasons why the Stock LightmappedGeneric Shader is so severly limited in Functionality<br>
 its because the range of features it is forced to support is too big. Often for one-off applications<br>
 
 **This changes on LUX!**<br>
@@ -30,16 +41,18 @@ Instead, if you use $BaseTexture2, $BumpMap2 it will route to LUX_WorldVertexTra
 If you use $DistanceAlpha you get to the DistanceAlpha Shader and if you use $BumpMask also its own special Shader.<br>
 Stop putting Special Effects on Shaders, designed to be extremely broad in purpose!<br>
 This is an extremely important Distinction to be made when documenting the available Parameters for these Shaders.<br>
-There is no need to list WVT Parameters here, you will find them on the WVT Page instead. Same for Distance Alpha and BumpMask, you will find the Documentation on their respective Shader pages instead!<br>
+There is no need to list WVT Parameters here, you will find them on the WVT Page instead. Same for Distance Alpha and BumpMask, you will find the Documentation on __their__ respective Shader pages instead!<br>
 
-Now for the raw meat of this page. The Documentation!
+# Caveats
+All known/documented Caveats
+* $DesaturateWithBaseAlpha cannot be used at the same time as $BlendTintByBaseAlpha. The later will take priority.
 
-# Global Parameters
-Like all other LUX Shaders, LUX_LightmappedGeneric supports a default set of Parameters.<br>
-* $ReceiveFlashlight<br>
-* $AllowDiffuseModulation<br>
-* $NoTint<br>
-**TODO:** Have a dedicated Page for these later and just embed or link that. Also elaborate on what they do and Link VDC Articles.
+Not exactly Caveats.. These are technically intended Behaviours you should know:<br> 
+* If the $BumpMap has the SSBump Flag, $SSBump is set to 1
+* If the $Detail Texture has the SSBump Flag and there is a $BumpMap, $DetailBlendMode is set to 10
+* If the $Detail Texture has the SSBump Flag and there ISN'T a $BumpMap, $DetailBlendMode is set to 11
+* EnvMapMask priority order is: $EnvMapMask > $NormalMapAlphaEnvMapMask > $BaseAlphaEnvMapMask
+* SelfIllum priority order is:  $SelfIllumTexture > $SelfIllum_EnvMapMask_Alpha > ($SelfIllum, $SelfIllumMask)
 
 # Fallbacks
 When using any of these Parameters the Shader will _fall back_ ( Route to ) another Shader to handle the feature of that Parameter.<br>
@@ -52,21 +65,30 @@ Drastically altering the way they have to be approached.
 * $BaseTexture2 or $BumpMap2 - Routes to LUX_WorldVertexTransition
 * $Model - Routes to WireFrame and spews a Warning into the Console to notify the developer that something is wrong.
 
+
+# Global Parameters
+Like all other LUX Shaders, LUX_LightmappedGeneric supports a default set of Parameters.<br>
+* $ReceiveFlashlight<br>
+* $AllowDiffuseModulation<br>
+* $NoTint<br>
+**TODO:** Have a dedicated Page for these later and just embed or link that. Also elaborate on what they do and Link VDC Articles.
+
 # Parameters
 
-* ## [$BaseTexture](https://developer.valvesoftware.com/wiki/$basetexture)
-Texture Parameter<br>
+## [$BaseTexture](https://developer.valvesoftware.com/wiki/$basetexture)
+`Texture Parameter`<br>
 Defines the Surface Color, that gets Shadowed by a Lightmap.<br>
 The Reflectivity Values of the defined $BaseTexture play a key role in Radiosity calculations, in VRAD.<br>
 
-This Texture is read as sRGB.<br>
-Meaning it has to be stored in sRGB-Colorspace, else it might look incorrect.<br>
-If your texture appears too bright, make sure it’s in the sRGB Colorspace<br>
-If the texture appears too saturated, make sure the conversion wasn’t applied multiple times!<br>
+> [!IMPORTANT]
+> This Texture is read as sRGB.<br>
+> Meaning it has to be stored in sRGB-Colorspace, else it might look incorrect.<br>
 
-`mat_fullbright 2` will force-bind a grey texture, given that the `MATERIAL_VAR_NO_DEBUG_OVERRIDE` Flag is not set.<br>
+> [!NOTE]
+> `mat_fullbright 2` will force-bind a grey texture, given that the `MATERIAL_VAR_NO_DEBUG_OVERRIDE` Flag is not set.<br>
 
-In case no $BaseTexture Parameter is in your VMT, a white default Texture will be bound instead.<br>
+> [!NOTE]
+> In case no $BaseTexture Parameter is in your VMT, a white default Texture will be bound instead.<br>
 
 RGB = Color<br>
 Alpha = Mask for any of:
@@ -78,55 +100,61 @@ Alpha = Mask for any of:
 * $SelfIllum
 
 ### [$Frame](https://developer.valvesoftware.com/wiki/$basetexture)
-Integer Parameter<br>
-Frame Parameter for $BaseTexture. Range is dependent on the Texture itself.<br>
+`Integer Parameter`<br>
+Frame Parameter for the $BaseTexture. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$BaseTextureTransform](https://developer.valvesoftware.com/wiki/$basetexture)
-Matrix Parameter<br>
+`Matrix Parameter`<br>
 UV Modifying Parameter for $BaseTexture.<br>
 Usually this Parameter is used in Combination with the TextureScroll and TextureTransform Proxy<br>
 If any Texture doesn't use its own specific Transform Parameter, the $BaseTextureTransform will apply to it too!<br>
 
 ### [$BlendTintByBaseAlpha](https://developer.valvesoftware.com/wiki/$blendtintbybasealpha)
-Boolean Parameter<br>
-Masks the Tint by the `$BaseTexture`'s Alpha Channel. Causing Black Areas to not be Tinted.<br>
+`Boolean Parameter`<br>
+Masks the Tint by the $BaseTexture's Alpha Channel. Causing Black Areas to not be Tinted.<br>
+> [!WARNING]
+> Incompatible with $DesaturateWithBaseAlpha<br>
 
 ### [$BlendTintColorOverBase](https://developer.valvesoftware.com/wiki/$blendtintbybasealpha#.24blendtintcoloroverbase)
-Float Parameter<br>
-Requires `$BlendTintByBaseAlpha`<br>
+`Float Parameter`<br>
+Requires $BlendTintByBaseAlpha<br>
 Causes Color to be replaced instead of tinted<br>
 Range is 0 to 1<br>
 
 ### [$DesaturateWithBaseAlpha](https://developer.valvesoftware.com/wiki/$desaturatewithbasealpha)
-Float Parameter<br>
-Overrides `$BlendTintByBaseAlpha`<br>
-Makes it so White Areas in the `BaseTexture`'s Alpha desaturate the BaseTexture.<br>
+`Float Parameter`<br>
+Makes it so White Areas in the $BaseTexture's Alpha desaturate the BaseTexture.<br>
+> [!WARNING]
+> Incompatible with $BlendTintByBaseAlpha<br>
+
+> [!TIP]
+> Just permanently apply the desaturation to your Texture using your Mask
+> This will free up your Alpha Channel for other things
 
 ### [$Seamless_Base and $Seamless_Scale](https://developer.valvesoftware.com/wiki/$seamless_scale)
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Causes $BaseTexture, $BumpMap, $EnvMapMask and $Detail to use Seamless Texture Coordinates.<br>
-`$Seamless_Base` enables the behaviour, however its important to note that setting a `$Seamless_Scale` other than 0.0f,<br>
-will automtically set `$Seamless_Base` to `1`.
-`$Detail` may use its own Seamless Coordinates by setting `$Seamless_Detail` and `$Seamless_DetailScale`
+$Seamless_Base enables the behaviour<br>
+$Detail may use its own Seamless Coordinates by setting $Seamless_Detail and $Seamless_DetailScale
+> [!NOTE]
+> Setting a $Seamless_Scale other than 0.0, automatically enables $Seamless_Base.<br>
 
 ### [$LightWarpTexture](https://developer.valvesoftware.com/wiki/$lightwarptexture)
-Texture Parameter<br>
+`Texture Parameter`<br>
 This Texture is read as sRGB.<br>
 Meaning it has to be stored in sRGB-Colorspace, else it might look incorrect.<br>
 Runs the Lighting Results through this (Gradient) Texture. Changing its Color based on the Light Level.<br>
 Preferably you should look at the VDC Example.<br>
-NOTE: `$LightWarpTexture`'s store their gradient on the Width of the Texture. It doesn't need more than 1 pixel in height.<br>
+> [!NOTE]
+> $LightWarpTexture's store their gradient on the Width of the Texture. It doesn't need more than 1-2 Pixels in Height.<br>
 
 ## [$BumpMap](https://developer.valvesoftware.com/wiki/$bumpmap)
-Texture Parameter<br>
-A.. Normal Map, primarily used to make use of [Radiosity Normal Mapping](https://advances.realtimerendering.com/s2006/Mitchell-ShadingInValvesSourceEngine.pdf).<br>
+`Texture Parameter`<br>
+A Normal Map, primarily used to make use of [Radiosity Normal Mapping](https://advances.realtimerendering.com/s2006/Mitchell-ShadingInValvesSourceEngine.pdf).<br>
 Also known as [Directional Lightmaps](http://www.decew.net/OSS/References/sem_ss06_07-Independant%20Explanation.pdf)<br>
 And internally in the API referred to as `TEXTURE_LIGHTMAP_BUMPED`.<br>
 If the name Directional Lightmap or Bumped Lightmap pops up, that's what its referring to.<br>
-
-This Texture is read as Linear.<br>
-Meaning it has to be stored in Linear-Colorspace, else it might look incorrect.<br>
 
 RGB = Normal Direction compressed to [0..1] range<br>
 Alpha = Mask for any of:
@@ -134,142 +162,160 @@ Alpha = Mask for any of:
 * $EnvMapAnisotropy
 * $Phong
 
-This should be Normal Maps in the DirectX Format!
+> [!IMPORTANT]
+> This Texture is read as Linear.<br>
+> Meaning it has to be stored in Linear-Colorspace, else it might look incorrect.<br>
 
-**IMPORTANT:** In order for Bumped Lightmaps to work, the map has to be compiled with the Parameter present in the VMT.<br>
-Without, VRAD only compiles the regular Lightmap on the Surface, making it look like `$NoDiffuseBumpLighting` was applied.<br>
+> [!IMPORTANT]
+> In order for Bumped Lightmaps to work, the map has to be compiled with the $BumpMap Parameter present in the VMT.<br>
+> Without, VRAD only compiles the regular Lightmap on the Surface, making it as if $NoDiffuseBumpLighting was applied.<br>
 
-If the VTF has the SSBump Texture Flag, the Shader will automatically attempt to use it as an `$SSBump` Texture.<br>
+> [!NOTE]
+> This should be Normal Maps in the DirectX Format!
+> OpenGL Normal Maps will look incorrect!
+
+> [!NOTE]
+> If the VTF has the SSBump Flag, the Shader will automatically set $SSBump to 1.<br>
 
 ### [$BumpFrame](https://developer.valvesoftware.com/wiki/$bumpmap#Additional_parameters)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $BumpMap. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$BumpTransform](https://developer.valvesoftware.com/wiki/$bumpmap#Additional_parameters)
-Matrix Parameter<br>
+`Matrix Parameter`<br>
 UV Modifying Parameter for $BumpMap.<br>
 Usually this Parameter is used in Combination with the TextureScroll and TextureTransform Proxy<br>
 If not set, the $BumpMap will use the $BaseTexture UV ( and thus $BaseTextureTransform ) instead!<br>
 
 ### [$SSBump](https://developer.valvesoftware.com/wiki/$ssbump)
-Boolean Parameter<br>
-Indicates that the `$BumpMap` should be handled as a [Self-Shadowing BumpMap](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_EfficientSelfShadowedRadiosityNormalMapping.pdf)<br>
-**Personal Note :** <br>
-When testing SSBumps, I used xNormal to create them as it doesn't appear to have the Math Issue. ( See the next Parameter )<br>
-However I had to set the axis to `x-, y+, z+` in order for Shadows to make sense.<br>
-Valve's tool ( the one that come shipped with the bin folder ) creates `x+, y+, z+` however.<br>
-Use this information as you wish.<br>
+`Boolean Parameter`<br>
+Indicates that the $BumpMap should be handled as a [Self-Shadowing BumpMap](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_EfficientSelfShadowedRadiosityNormalMapping.pdf)<br>
+
+> [!NOTE]
+> When testing SSBumps, I used xNormal for $SSBump Creation.
+> As xNormal does not appear to suffer from the SSBump Math Issue.<br>
+> However I had to set the axis to `x-, y+, z+` in order for Self-Shadows to be cast in the correct direction.<br>
+> Valve's tools ( The ones that come shipped with the bin folder ) appear to use `x+, y+, z+` however.<br>
+> Use this information as you wish.<br>
 
 ### [$SSBumpMathFix](https://developer.valvesoftware.com/wiki/$ssbump)
-Boolean Parameter<br>
-Indicates that the `$SSBump` was created with a tool that suffers under _the SSBump Math Issue_, requiring a fixup in the Shader.<br>
-NOTE: xNormal does not appear to suffer from this Issue.<br>
-NOTE2: You might actually.. _want_ an incorrect SSBump Texture..(?)<br>
-Applying the fix before saving the texture, effectively **halfs** the precision of the stored Texture Data.<br>
-Internally, this Parameter just applies a multiplier of 0.57 to the `LightmapScaleFactor`.<br>
-Its important this doesn't happen to the Tints (`$Color`, `Color2` and `$sRGBTint`), as they might not get applied, like in case of `$BlendTintByBaseAlpha`.<br>
+`Boolean Parameter`<br>
+Indicates that the $SSBump was created with a tool that suffers under the _SSBump Math Issue_, requiring a fixup in the Shader.<br>
+
+> [!NOTE]
+> xNormal (A software that can create SSBump Textures) does not appear to suffer from this issue.<br>
+
+> [!NOTE]
+> Having the issue might prove advantagous!<br>
+> Applying the 'fix' to the texture will effectively half its precision range.<br>
+
+> [!IMPORTANT]
+> The fix is applied to the `LightmapScaleFactor` NOT the Tints ( $Color, Color2 and $sRGBTint )<br>
+> $BlendTintByBaseAlpha would otherwise negatively affect the Results.
 
 ### [$NoDiffuseBumpLighting](https://developer.valvesoftware.com/wiki/$bumpmap#Additional_parameters)
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Makes the Shader use the regular Lightmap instead of the Bumped Lightmap.<br>
 In case of LUX, this will not help combat Overdraw.<br>
-To save on compile time, instead of disabling Bumped Lightmapping altogether, it just doesn't bind the Bumped version.<br>
-This makes the Parameter function, but it does not reduce the performance impact in any way.<br>
-All other `$BumpMap` related functionality is preserved.
-NOTE: Using this with `$SSBump`'s might lead to unexpected Behaviours.<br>
-For example, it will not undo pre-baked Ambient Occlusion from the SSBump's.<br>
+To save on compile time, instead of disabling Bumped Lightmapping, the Shader just binds the regular Lightmap.<br>
+This makes the Parameter function, but it does not reduce the performance impact in any way whatsoever.<br>
+All other $BumpMap related functionality is preserved.<br>
+
+> [!WARNING]
+> Using this with $SSBump's might lead to unexpected Behaviours.<br>
+> For example, it cannot not undo pre-baked Ambient Occlusion from the SSBump.<br>
 
 ## [$EnvMap](https://developer.valvesoftware.com/wiki/$envmap)
-Texture Parameter<br>
+`Texture Parameter`<br>
 Applies a Cubemap Reflection to the Material. If you want a more detailed break down, look at the VDC (linked above)<br>
 Usually this will be set to `"env_cubemap"`. But a env_cubemap entity might force override a Brushes used Cubemap via a Patch VMT.<br>
 Which is what the Face Assign Field is used for, forcing that specific Cubemap onto a Brush at all times..
 
-This Texture is read as sRGB in LDR.<br>
-This Texture is read as Linear in HDR.<br>
-Meaning you need two different versions. One for LDR and one for HDR.
-~~You should just stop using LDR, thats the easy solution.~~
+> [!IMPORTANT]
+> This Texture is read as Linear in HDR, but sRGB in LDR.<br>
 
 On VTF Version 7.4 : <br>
-RGB 1-6 = Color for each Direction<br>
-Alpha = Literally Nothing. Which is unfortunate, as they aren't RGBE/RGBM. 16 Bits per pixel down the drain on HDR.<br>
+6x RGB = Color for each Direction<br>
+6x Alpha = Nothing. Which is a heavy filesize impact on HDR.<br>
 +<br>
 RGB = Color for SphereMap. VTF of version 7.4 stores an additional 7th Face for Spheremapping.<br>
 Alpha = Also Nothing. Good Bye another 16 Bits per Pixel.<br>
 
 ### [$EnvMapFrame](https://developer.valvesoftware.com/wiki/$envmap)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $EnvMap. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$EnvMapTint](https://developer.valvesoftware.com/wiki/$envmap)
-Color Parameter<br>
+`Color Parameter`<br>
 Tints the EnvMap, happens before Contrast and Saturation
 
 ### [$EnvMapContrast](https://developer.valvesoftware.com/wiki/$envmap)
-Float Parameter<br>
+`Float Parameter`<br>
 Contrasts the EnvMap, happens after Tint and before Saturation<br>
 Range is 0 to 1<br>
 
 ### [$EnvMapSaturation](https://developer.valvesoftware.com/wiki/$envmap)
-Vec3 Parameter<br>
+`3 component Vector Parameter`<br>
 Controls the saturation of the EnvMap, happens after Tint and Saturation<br>
 This is commonly used as a Float Parameter. However it's actually a 3 Component Vector.<br>
 The only example I'm aware of, where this is used, is the City Scanner Material.<br>
 
 ### [$EnvMapLightScale](https://developer.valvesoftware.com/wiki/$envmap)
-Float Parameter<br>
+`Float Parameter`<br>
 Controls how much influence the Lightmapping Result should have on the EnvMap.<br>
 The EnvMap Result is multiplied with the Lightmap and then lerped with the original Result using this Factor.<br>
 Range is 0 to 1<br>
 
 ### [$EnvMapAnisotropy](https://developer.valvesoftware.com/wiki/$envmap#.24envmapanisotropy)
-Boolean Parameter<br>
-Requires a `$BumpMap`, uses its Alpha Channel for Masking.<br>
+`Boolean Parameter`<br>
+Requires a $BumpMap, uses its Alpha Channel for Masking.<br>
 Uses Anisotropic calculations to warp the Reflection Vector.<br>
 This is based on Code from [Stephen McAuley](https://archive.org/details/GDC2015McAuley) and [Filament](https://google.github.io/filament/Filament.md.html)<br>
 
 ### [$EnvMapAnisotropyScale](https://developer.valvesoftware.com/wiki/$envmap#.24envmapanisotropyscale)
-Float Parameter<br>
+`Float Parameter`<br>
 Scale Parameter for the Strength of the Reflection Warping.<br>
 
 ### Masking Parameters
 ### [$EnvMapMask](https://developer.valvesoftware.com/wiki/$envmapmask)
-Texture Parameter<br>
-This Texture is read as Linear due to Stock-Consistency.<br>
-Meaning it has to be stored in Linear-Colorspace, else it might look incorrect.
+`Texture Parameter`<br>
+
+> [!IMPORTANT]
+> This Texture is read as Linear.<br>
+> Meaning it has to be stored in Linear-Colorspace, else it might look incorrect.<br>
 
 RGB = EnvMapMask<br>
 Alpha = [$SelfIllum_EnvMapMask_Alpha](https://developer.valvesoftware.com/wiki/$selfillum_envmapmask_alpha)<br>
 
-If this Parameter is defined, it automatically disables `$BaseAlphaEnvMapMask` and `$NormalMapAlphaEnvMapMask`
+If this Parameter is defined, it automatically takes priority over $BaseAlphaEnvMapMask and $NormalMapAlphaEnvMapMask
 
 ### [$EnvMapMaskFrame](https://developer.valvesoftware.com/wiki/$envmapmask)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $EnvMapMask. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$EnvMapMaskTransform](https://developer.valvesoftware.com/wiki/$envmapmasktransform)
-Matrix Parameter<br>
-UV Modifying Parameter for `$EnvMapMask`.<br>
+`Matrix Parameter`<br>
+UV Modifying Parameter for $EnvMapMask.<br>
 Usually this Parameter is used in Combination with the TextureScroll and TextureTransform Proxy<br>
-If not set, the `$EnvMapMask` will use the $BaseTexture UV ( and thus $BaseTextureTransform ) instead!<br>
+If not set, the $EnvMapMask will use the $BaseTexture UV ( and thus $BaseTextureTransform ) instead!<br>
 
 ### [$BaseAlphaEnvMapMask](https://developer.valvesoftware.com/wiki/$basealphaenvmapmask)
-Boolean Parameter<br>
-Makes use of the BaseTexture's Alpha channel for masking the `$EnvMap`<br>
+`Boolean Parameter`<br>
+Makes use of the BaseTexture's Alpha channel for masking the $EnvMap<br>
 By default the Mask is flipped. So Black Areas make the EnvMap fully visible, White Areas remove the EnvMap.<br>
 You might consider this rather annoying. However, it is actually, very smart.<br>
-This was done for `$Translucent` Brush Materials, and it makes LightmappedGeneric, incredibly physically based.<br>
-Anyways, for every other purpose this is pointless. Set `$EnvMapMaskFlip` to 0 to disable this Behaviour.<br>
+This was done for $Translucent Brush Materials, and it makes LightmappedGeneric, incredibly physically based.<br>
+Anyways, for every other purpose this is pointless. Set $EnvMapMaskFlip to 0 to disable this Behaviour.<br>
 
 ### [$NormalMapAlphaEnvMapMask](https://developer.valvesoftware.com/wiki/$normalmapalphaenvmapmask)
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Makes use of the BumpMap's Alpha channel for masking the `$EnvMap`.<br>
 
 ### $EnvMapMaskFlip
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Flips the EnvMapMask.<br>
 Works for `$EnvmapMask, $BaseAlphaEnvMapMask and $NormalMapAlphaEnvMapMask`.
 Set to 1 by default, due to Stock-Consistency, when using $BaseAlphaEnvMapMask. Manually define as 0 to override this behaviour.
@@ -287,106 +333,118 @@ There is actually a different implementation on SourcePlusPlus that uses a Matri
 **TODO:** Document Fresnel Parameters
 
 ## [$SelfIllum](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum)
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Lerps between the unmodified BaseTexture and the Shadowed Result, causing a glowing effect to occur.<br>
-By default this activates the `$SelfIllumMask` Behaviour.<br>
-A `$SelfIllumMask` is sampled and used in combination with $SelfIllumMaskScale.<br>
-If no `$SelfIllumMask` was defined, a black Default one is bound instead to not cause any Problems.<br>
+By default this activates the $SelfIllumMask Behaviour.<br>
+A $SelfIllumMask is sampled and used in combination with $SelfIllumMaskScale.<br>
+If no $SelfIllumMask was defined, a black Default one is bound instead to not cause any Problems.<br>
 
 ### [$SelfIllumTint](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum_textures)
-Color Parameter<br>
-Tints the unmodified `$BaseTexture` or `$SelfIllumTexture` before being applied.<br>
+`Color Parameter`<br>
+Tints the unmodified $BaseTexture or $SelfIllumTexture before being applied.<br>
 
 ### [$SelfIllumMask](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum_textures)
-Texture Parameter<br>
+`Texture Parameter`<br>
 RGB Mask for Self-Illumination instead of Greyscale one in the Alpha.<br>
-Read as Linear Data. So Has to be stored in Linear Space.<br>
+
+> [!IMPORTANT]
+> This Texture is read as Linear.<br>
+> Meaning it has to be stored in Linear-Colorspace, else it might look incorrect.<br>
 
 RGB = Color Mask<br>
 Alpha = Nothing<br>
 
 ### $SelfIllumMaskFrame
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $SelfIllumMask. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$SelfIllumMaskScale](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum_textures)
-Float Parameter<br>
-Lerp Factor for how much the `$SelfIllumMask` should be applied instead of the `$BaseTexture` Alpha<br>
+`Float Parameter`<br>
+Linear interpolation Factor for how much the $SelfIllumMask should be applied instead of the $BaseTexture Alpha<br>
 
 ### [$SelfIllum_EnvMapMask_Alpha](https://developer.valvesoftware.com/wiki/$selfillum_envmapmask_alpha)
-Boolean Parameter<br>
-Instead of `$BaseTexture`'s Alpha and `$SelfIllumMask`, the `$EnvMapMask`'s Alpha Channel is used to Mask Self-Illumination instead.<br>
-Requires `$SelfIllum` to be set to `1`, and a `$EnvMapMask` has to be present.<br>
+`Boolean Parameter`<br>
+Instead of $BaseTexture's Alpha and $SelfIllumMask, the $EnvMapMask's Alpha Channel is used to Mask Self-Illumination instead.<br>
+Requires `$SelfIllum` to be set to 1, and a $EnvMapMask has to be present.<br>
 
 **TODO:** Document SelfIllumFresnel Parameters
 
 ### [$SelfIllumTexture](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum_textures)
-Texture Parameter<br>
-Works identical to `$DetailBlendMode 5`<br>
-Texture is read as sRGB. So it has to be stored in the sRGB Color Space.<br>
-This used to be a dead Parameter, however I brought it back.<br>
-`$DetailBlendMode 5` is commonly used as an alternative to $SelfIllum due to its limitations.<br>
-This intends to make `$Detail` usable for something else.<br>
+`Texture Parameter`<br>
+Works identical to $DetailBlendMode 5<br>
+This used to be a dead Parameter, however it was brought back.<br>
+$DetailBlendMode 5 is commonly used as an alternative to $SelfIllum due to its limitations.<br>
+This intends to make $Detail usable for something else.<br>
 
 RGB = Color to be added to the Result.<br>
 Alpha = Nothing.<br>
 
 ### [$SelfIllumTextureFrame](https://developer.valvesoftware.com/wiki/Glowing_textures_(Source)#.24selfillum_textures)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $SelfIllumTexture. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
+> [!IMPORTANT]
+> This Texture is read as sRGB.<br>
+> Meaning it has to be stored in sRGB-Colorspace, else it might look incorrect.<br>
+
 ## [$Detail](https://developer.valvesoftware.com/wiki/$detail)
-Texture Parameter<br>
+`Texture Parameter`<br>
 I'm not going to explain Detail Textures.<br>
 Please turn your attention to the linked VDC Article, they work the same way.<br>
 
-Texture is read as sRGB for Blendmodes 5 and 6. Otherwise Linear.<br>
-Not gonna lie, whatever the Stock Shader is doing, is really complicated and doesn't make much sense to me.<br>
-Its like 3 separate terniary statements and some load flags that shouldn't affect anything..<br>
+> [!IMPORTANT]
+> Texture is read as sRGB for Blendmodes 5 and 6. Otherwise Linear.<br>
+> Not gonna lie, whatever the Stock Shader is doing, is really complicated and doesn't make much sense to me.<br>
+> Its like 3 separate terniary statements and some load flags that shouldn't affect anything..<br>
+> This will be revised at some point
 
-Note: On LUX_LightmappedGeneric, all 12 Blendmodes(0 + 1 to 11) are functional.<br>
+> [!NOTE]
+> On LUX_LightmappedGeneric, all 12 Blendmodes(0 + 1 to 11) are functional.<br>
+> No caveats whatsoever.<br>
 
 RGBA = Depends on the Blendmode. Please Reference the VDC.
 
 ### [$DetailFrame](https://developer.valvesoftware.com/wiki/$detail)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Frame Parameter for $Detail. Range is dependent on the Texture itself.<br>
 Usually the Parameter is used in combination with the **AnimatedTexture** Proxy.<br>
 
 ### [$DetailTextureTransform](https://developer.valvesoftware.com/wiki/$detail)
-Matrix Parameter<br>
+`Matrix Parameter`<br>
 UV Modifying Parameter for $Detail.<br>
 Usually this Parameter is used in Combination with the TextureScroll and TextureTransform Proxy<br>
 If not set, the $Detail Texture will use the $BaseTexture UV ( and thus $BaseTextureTransform ) instead!<br>
 $DetailScale will still applied even then! Stock-Consistency reasons.<br>
 
 ### [$DetailScale](https://developer.valvesoftware.com/wiki/$detail)
-Float Parameter<br>
+`Float Parameter`<br>
 Default is 4.0f<br>
 Multiplies the Scale used the $DetailTextureTransform.<br>
 
 ### $DetailTint
-Color Parameter<br>
+`Color Parameter`<br>
 Tints the $Detail Texture.<br>
 I would go into more Details, but to cut down on Shader Instructions, this has become super complicated.<br>
 
 ### [$DetailBlendFactor](https://developer.valvesoftware.com/wiki/$detail)
-Float Parameter<br>
+`Float Parameter`<br>
 Factor for how much the Detail Effect should be applied.<br>
 Usually 0 to 1<br>
 
 ### [$DetailBlendMode](https://developer.valvesoftware.com/wiki/$detail)
-Integer Parameter<br>
+`Integer Parameter`<br>
 Indicates to the Shader which DetailBlendMode should be applied.<br>
 The range is 0 to 11, making 12 unique Blendmodes possible.<br>
 To see which one does what, please reference the VDC.<br>
 
 ### [$Seamless_Detail](https://developer.valvesoftware.com/wiki/$seamless_scale)
-Boolean Parameter<br>
+`Boolean Parameter`<br>
 Enables Seamless Mapping Behaviour for the $Detail Texture.<br>
 
 ### [$Seamless_DetailScale](https://developer.valvesoftware.com/wiki/$seamless_scale)
-Float Parameter<br>
+`Float Parameter`<br>
 Scales the Seamless UV.<br>
+
+**TODO:** Phong Parameters
