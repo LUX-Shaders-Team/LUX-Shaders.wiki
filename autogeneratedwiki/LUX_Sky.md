@@ -1,31 +1,27 @@
-## Shader -> LUX_Sky_Simple  
+## Shader -> LUX_Sky  
 **Description:**  
-Renders LDR and HDR Skybox Textures onto a Surface.  
+FALLBACK  
 
 **Supported Geometry:**  
-Should only be applied using Map Properties.  
-If you must apply to World Geometry: Brushes.  
+No Info.  
 
 **Usage:**   
-Only needs a $BaseTexture. Supports all LDR Formats, RGBA16161616F and RGBA16161616.  
+No Info.  
 
 **Limitations:**  
-Does not support compressed HDR Formats like RGBM or RGBE.  
-Does not allow rotation of the Skybox.  
+No Info.  
 
 **Performance:**  
-Fast.  
+No Info.  
 
 **Fallbacks:**  
-A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
+LUX_Sky_Simple  
 
 **See Also:**  
-Valve Developer Community: https://developer.valvesoftware.com/wiki/Category:Shaders  
-VDC Sky Shader Page: https://developer.valvesoftware.com/wiki/Sky_(Source_1_shader)  
+No Info.  
 
 **D3D Information:**  
-Shader uses SM3.0, DXLevel >= 95  
-  
+No Info.  
 
 **Parameters:**  
 - **`$Color`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
@@ -85,9 +81,6 @@ Whether or not the Keyword from the lux_debug_material ConVar matched with the M
 
 - **`$Flags_Defined2`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 (INTERNAL PARAMETER) Stores whether a Flag2 is defined, used for IS_FLAG_DEFINED2, which is different from IS_FLAG_SET2.
-
-- **`$Internal_HDR`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-(INTERNAL PARAMETER), dont use!
 
 **Deprecated Parameters:**  
 - **`$FlashlightTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  

@@ -1,25 +1,28 @@
-## Shader -> LUX_DISTANCEALPHA_MODEL  
+## Shader -> LUX_DistanceAlpha_Model  
 **Description:**  
-A shader used for alpha-effects. Usually acts as a fallback for Model-Shaders when alpha-effects are enabled.  
+A Shader for the 'Signed Distance Fields' Alpha Effect.  
+  
 
 **Supported Geometry:**  
 Models.  
 
 **Usage:**   
-TODO: DES  
+Have a SDF in the Alpha Channel of your BaseTexture.  
 
 **Limitations:**  
-TODO: DES  
+Doesn't support a lot of the more complicated Shader Effects offered by the Original that routes here.  
+A lot of Effects based on the Alpha Channel of the BaseTexture are a bit limited on this Shader.  
 
 **Performance:**  
-TODO: DES  
+Decently fast.  
 
 **Fallbacks:**  
 A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
 
 **See Also:**  
 Valve Developer Community: https://developer.valvesoftware.com/wiki/Category:Shaders  
-  
+VDC DistanceAlpha Page: https://developer.valvesoftware.com/wiki/$distancealpha   
+Valves siggraph about SDF's https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf  
 
 **D3D Information:**  
 Shader uses SM3.0, DXLevel >= 95  

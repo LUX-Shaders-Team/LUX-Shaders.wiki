@@ -3,10 +3,10 @@
 A Shader of the LUX Project  
 
 **Supported Geometry:**  
-Brushes, Overlays, Models, MeshBuilder Meshes. Anything really.  
+Brushes, Overlays, Models, MeshBuilder Meshes, Particles, and more.  
 
 **Usage:**   
-Expand upon the Template .fxc Files from the LUX Project and use the compiled .vcs in a VMT File  
+Expand upon the Template .fxc Files from the LUX Project and use the compiled .vcs in a VMT File.  
 
 **Limitations:**  
 Limited Set of Features. Supports stock Lighting Methods for Models and Brushes, including Model Lightmaps.  
@@ -125,11 +125,11 @@ The Pixel Shader .vcs Filename for additive projected Textures.
 - **`$Texture12`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGBA] Texture bound to Sampler 12.
 
-- **`$LightMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-Model LightMaps. For Custom Lightmaps use LightMap_Custom. Bound to Sampler 13.
+- **`$Lightmap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+Model Lightmaps. For Custom Lightmaps use Lightmap_Custom. Bound to Sampler 13.
 
-- **`$LightMap_Custom`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-For Custom $LightMap's. Bound to Sampler 13. Use this over $LightMap for Custom Lightmaps
+- **`$Lightmap_Custom`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+For Custom $Lightmap's. Bound to Sampler 13. Use this over $Lightmap for Custom Lightmaps
 
 - **`$EnvMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 Set the Cubemap for the Material. Bound to Sampler 14
@@ -212,23 +212,50 @@ Frame Var for $Texture12
 - **`$EnvMapFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 Frame Var for $EnvMap
 
-- **`$Texture_Transform0`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transform Parameter 0, set to c48 and c49
+- **`$vsreg_c15`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c15
 
-- **`$Texture_Transform1`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transform Parameter 1, set to c50 and c51
+- **`$vsreg_c48`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c48
 
-- **`$Texture_Transform2`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transform Parameter 2, set to c52 and c53
+- **`$vsreg_c49`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c49
 
-- **`$Texture_Transform3`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transform Parameter 3, set to c54 and c55
+- **`$vsreg_c50`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c50
+
+- **`$vsreg_c51`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c51
+
+- **`$vsreg_c52`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c52
+
+- **`$vsreg_c53`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c53
+
+- **`$vsreg_c54`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c54
+
+- **`$vsreg_c55`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+[x y z w] for c55
 
 - **`$vsreg_c56`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
 [x y z w] for c56
 
 - **`$vsreg_c57`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
 [x y z w] for c57
+
+- **`$Texture_Transform0`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transform Parameter 0, set to c223 and c224
+
+- **`$Texture_Transform1`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transform Parameter 1, set to c225 and c226
+
+- **`$Texture_Transform2`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transform Parameter 2, set to c227 and c228
+
+- **`$Texture_Transform3`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transform Parameter 3, set to c229 and c230
 
 - **`$psreg_c0`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
 [x y z w] for c0

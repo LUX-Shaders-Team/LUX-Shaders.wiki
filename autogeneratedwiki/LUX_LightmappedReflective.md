@@ -188,8 +188,9 @@ Frame Number for $EnvMapMask.
 Transforms the $EnvMapMask Texture. Must include all Values!
 
 - **`$NoDiffuseBumpLighting`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Stops $BumpMap from affecting the Lighting of a Material.  
-Does not affect Specular Reflections, making it useful for distorted Reflections on flat Surfaces.
+Stops $BumpMap from affecting Diffuse Lighting.  
+Useful for for distorted Reflections on flat Surfaces.  
+Does NOT improve Performance!!!
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  

@@ -102,6 +102,11 @@ Frame Number for $LightWarpTexture
 - **`$LightWarpNoBump`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Allows lightwarp to be used with a forced $BumpMap (See VDC for more Information).
 
+- **`$NoDiffuseBumpLighting`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Stops $BumpMap from affecting Diffuse Lighting.  
+Useful for for distorted Reflections on flat Surfaces.  
+Does NOT improve Performance!!!
+
 - **`$Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Detail Texture (See VDC for more Information).
 

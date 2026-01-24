@@ -1,6 +1,6 @@
 ## Shader -> LUX_Screenspace_General  
 **Description:**  
-[Supported: ?] -> A shader commonly used to load draw generic screenspace shader effects.  
+A shader used for loading custom Screenspace Shaders.  
 VDC: https://developer.valvesoftware.com/wiki/Category:Shaders  
   
 

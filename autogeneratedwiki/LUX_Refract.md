@@ -119,9 +119,6 @@ Tints the Refraction on a per-Texel basis.
 - **`$RefractTintTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 Frame Var for $RefractTintTexture.
 
-- **`$Time`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Unused Variable?
-
 - **`$NoWriteZ`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 0 == write z, 1 = no write z
 

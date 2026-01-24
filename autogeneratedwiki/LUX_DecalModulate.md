@@ -9,7 +9,7 @@ Decals. So this must be applied on-top of other Geometry.
 Self-Explanatory.  
 
 **Limitations:**  
-This Shader does not like Fog. It cannot have Lighting or use BumpMaps.  
+This Shader REALLY does not like Fog. It Also cannot have Lighting or use BumpMaps.  
 
 **Performance:**  
 Cheap.  
@@ -123,12 +123,6 @@ Intended for 8 Bit Textures that can't have a perfect 0.5f Value.
 (DEPRECATED).
 
 - **`$FlashlightTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-(DEPRECATED).
-
-- **`$FogExponent`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-(DEPRECATED).
-
-- **`$FogScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 (DEPRECATED).
 
 

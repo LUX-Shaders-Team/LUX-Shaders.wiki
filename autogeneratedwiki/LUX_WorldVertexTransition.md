@@ -1,6 +1,6 @@
 ## Shader -> LUX_WorldVertexTransition  
 **Description:**  
-A shader functionally similar to LightmappedGeneric primarily used to perform a per-vertex linear blend between two textures on a displacement surface.  
+A Shader functionally similar to LightmappedGeneric, primarily used to perform blending Operations between two Textures on a Displacement.  
 
 **Supported Geometry:**  
 Displacements.  
@@ -9,13 +9,26 @@ Displacements.
 In order to use the blending Feature, Materials must be used on a Displacement Surface with Painted Alpha.  
 
 **Limitations:**  
+SelfIllumMask may not work correctly due to the limited Sampler count of DX9.  
   
+Due to the Alpha Channel being used by too many Things a new Parameter called $BlendModulateTransparency was introduced,  
+It allows using the remaining two Channels on a $BlendModulateTexture for two separate (blended) Opacity Maps.  
+  
+The Stock Variant of this Shader ( or what is effectively this Shader ) came with a lot of baked in Limitations that had to be reproduced.  
+This means that there are various quirks that can't all be listed here.  
+For Example, specifying $BumpMap but not $BumpMap2 will cause the Shader to use $BumpMap for both Sides.  
+However using $BumpMap2 without a $BumpMap will give you the logical Behaviour of only $BumpMap2 on the second Side.  
 
 **Performance:**  
-Performance intense.-There are 2x the Amount of Texture Samples compared to other Shaders.  
+VERY Performance intense. This Shader has 2x the Amount of Texture Samples compared to other Shaders.  
+Especially Phong should be used *very* sparingly. There is a LOT of Code that needs to be run.  
+  
+Due to how projected Textures render ( Multipass ), this becomes significantly more draining in Scenes with Projected Textures.  
+The Flashlight is a projected Texture, so try to avoid dark scenes with additional Projected Textures.  
+The most expensive Feature Combinations should be: Parallax Corrected Cubemaps, $EnvMapMask, $Phong, $Detail and $BlendModulateTexture.  
 
 **Fallbacks:**  
-Using $Seamless_Scale fallbacks to LUX_Triplanar_Brush.  
+Using $Seamless_Scale fallbacks to LUX_Triplanar_Displacement.  
 A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
 
 **See Also:**  
@@ -137,8 +150,9 @@ Frame Number for $BumpMap2.
 Transforms the bump map Texture. Must include all Values!
 
 - **`$NoDiffuseBumpLighting`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Stops $BumpMap from affecting the Lighting of a Material.  
-Does not affect Specular Reflections, making it useful for distorted Reflections on flat Surfaces.
+Stops $BumpMap from affecting Diffuse Lighting.  
+Useful for for distorted Reflections on flat Surfaces.  
+Does NOT improve Performance!!!
 
 - **`$Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Detail Texture (See VDC for more Information).

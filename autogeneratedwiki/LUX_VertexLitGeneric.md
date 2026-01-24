@@ -217,6 +217,12 @@ Frame Number for $EnvMapMask.
 - **`$EnvMapMaskTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
 Transforms the $EnvMapMask Texture. Must include all Values!
 
+- **`$EnvMapLerp`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+When the local Cubemap changes it traditionally snaps, enabling this causes them to interpolate based on time.
+
+- **`$BaseAlphaEnvMapMaskMinMaxExp`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+ASW+ Feature, only allowed on Materials without BumpMaps and Phong. Applies Scale, Bias, Exponent to BaseAlphaEnvMapMask.
+
 - **`$Lightmap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Lightmap Texture. Manually specifying might not work, handled by the Engine in MP Branches.
 

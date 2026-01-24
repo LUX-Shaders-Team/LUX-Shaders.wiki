@@ -1,25 +1,34 @@
-## Shader -> LUX_LightmappedGeneric_Decal  
+## Shader -> LUX_LightmappedGeneric  
 **Description:**  
-A shader meant to be used for overlays.  
+A general Purpose Brush Shader with support for Lightmapping.  
 
 **Supported Geometry:**  
-Decals but primarily Overlays.  
+Brushes, Displacements, Overlays (Without $BumpMap or $EnvMap).  
 
 **Usage:**   
-Select a Material and create an Overlay.  
+Materials need to be applied to a Brush or Displacement Surface. Or be applied as an Overlay to a Brush/Displacement Surface.  
+For Parallax-Corrected Cubemaps, the Map must be compiled with a VBSP that supports PCC.  
 
 **Limitations:**  
-BumpMaps only work with Overlays and EnvMaps are not affected by them ( Reasons ).  
+$Phong requires the Map to be compiled with $BumpMap on the Surface.  
+$BumpMap and $EnvMap can not be used on Overlays. It is possible however using the LUX_LightmappedGeneric_Decal Shader.  
+Does not inherently support Blended Textures. (See Fallbacks).  
 
 **Performance:**  
-Cheap to render.  
+$Detail is relatively expensive.  
+$Phong is pretty cheap.  
+$SSBump's are cheaper than regular $BumpMap's.  
+$EnvMap pushes a lot of Code ($EnvMapTint, $EnvMapContrast, $EnvMapSaturation, EnvMapLightScale, etc).  
 
 **Fallbacks:**  
+Using $DistanceAlpha, $SoftEdges or $Outline fallbacks to LUX_DistanceAlpha_Brush shader.  
+Using $BaseTexture2 or $BumpMap2 fallbacks to LUX_WorldVertexTransition shader.  
+Using $Seamless_Scale fallbacks to LUX_Triplanar_Brush.  
 A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
 
 **See Also:**  
 Valve Developer Community: https://developer.valvesoftware.com/wiki/Category:Shaders  
-  
+VDC LightmappedGeneric Shader Page: https://developer.valvesoftware.com/wiki/LightmappedGeneric  
 
 **D3D Information:**  
 Shader uses SM3.0, DXLevel >= 95  
@@ -71,6 +80,12 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 - **`$Debug_True`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
+- **`$BaseTexture2`** &nbsp;&nbsp;&nbsp;&nbsp;[String]  
+(FALLBACK) This Parameter will cause the Shader to fallback to WorldVertexTransition.
+
+- **`$BumpMap2`** &nbsp;&nbsp;&nbsp;&nbsp;[String]  
+(FALLBACK) This Parameter will cause the Shader to fallback to WorldVertexTransition.
+
 - **`$BumpMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB] Bump Map or Normal Map.  
 [A] $NormalMapAlphaEnvMapMask, Default Mask for $Phong, etc.
@@ -117,6 +132,68 @@ Vector format: Minimum Illumination, Maximum Illumination, Fresnel Exponent.  No
 
 - **`$SelfIllumTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
 Tint the entire Selfillum.
+
+- **`$Phong`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables Phong Reflections.
+
+- **`$PhongExponent`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Phong Exponent for Specular Lighting.
+
+- **`$PhongTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+Tints the Specular Highlights.
+
+- **`$PhongAlbedoTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Apply Albedo as Tint ( Controlled by $PhongExponentTexture )
+
+- **`$PhongWarpTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] Used to create an iridescence Effect. U is the Strength of the Highlight, V is Fresnel. (See VDC for more Information).
+
+- **`$PhongWarpTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
+Frame Number for $PhongWarpTexture.
+
+- **`$PhongFresnelRanges`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Factors for remapping Fresnel (See VDC for more Information).
+
+- **`$PhongBoost`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Phong overbrightening Factor. Does not apply to $RimLight.
+
+- **`$PhongExponentTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB or RGBA] Defines a Texture which on a per texel bases defines the exponent Value for a surface.
+
+- **`$PhongExponentTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
+Frame Number for $PhongExponentTexture.
+
+- **`$PhongExponentFactor`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+The Exponent will be multiplied by this, useful for $PhongExponentTexture.
+
+- **`$BaseMapAlphaPhongMask`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Indicates that there is no normal map and that the phong mask is in base alpha.
+
+- **`$InvertPhongMask`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Invert the phong mask (0 = full phong, 1 = no phong).
+
+- **`$PhongDisableHalfLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Disable half lambert for phong.
+
+- **`$PhongAlbedoBoost`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Phong albedo overbrightening factor. Ranges 0 to 255. Will multiply $PhongAlbedoTint by this Value.
+
+- **`$BaseMapLuminancePhongMask`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Mask Phong using the perceptual Luminance of the $BaseTexture.
+
+- **`$PhongNewBehaviour`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Use new masking behaviour. Aka what truly is in your vmt and not weird logic.
+
+- **`$PhongExponentTextureMask`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+The blue channel of the exponentTexture is used for masking Phong.
+
+- **`$PhongMinimumLight`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+Minimum Light Level for Phong'd Models. Intended for Character Models that are too dark in Shadows.
+
+- **`$PhongFlatNormal`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Stock Shaders use flat Normals for $BaseMapAlphaPhongMask Materials.  
+On LUX_VLG this Caveat can be controlled using this Parameter.  
+Set to 1 when using $BaseMapAlphaPhongMask without $PhongNewBehaviour.
 
 - **`$Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Detail Texture (See VDC for more Information).
@@ -186,6 +263,18 @@ Frame Number for $EnvMapMask.
 - **`$EnvMapMaskTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
 Transforms the $EnvMapMask Texture. Must include all Values!
 
+- **`$Seamless_Base`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables triplanar mapping.
+
+- **`$Seamless_Scale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Prevents Texture stretching issues on displacement surfaces.
+
+- **`$Seamless_Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables the effect on Detail Textures with the VertexLitGeneric shader. Requires $seamless_scale to set the scale of the effect and only applies to the Detail Texture.
+
+- **`$Seamless_DetailScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Prevents Detail Texture stretching issues on displacement surfaces.
+
 - **`$DesaturateWithBaseAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 If used, the $BaseTexture's Alpha Channel will be used as a Mask to de-saturate the $BaseTexture's Color. 1.0 will result in 0% Saturation.
 
@@ -194,6 +283,59 @@ Use the base alpha to blend in the $color modulation.
 
 - **`$BlendTintColorOverBase`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 Blend between tint acting as a multiplication versus a replace, requires $blendtintbybasealpha.
+
+- **`$DistanceAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+(FALLBACK) This Parameter will cause the Shader to fallback to LUX_DistanceAlpha_Brush.
+
+- **`$SoftEdges`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+(FALLBACK) This Parameter will cause the Shader to fallback to LUX_DistanceAlpha_Brush.
+
+- **`$Outline`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+(FALLBACK) This Parameter will cause the Shader to fallback to LUX_DistanceAlpha_Brush.
+
+- **`$NoDiffuseBumpLighting`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Stops $BumpMap from affecting Diffuse Lighting.  
+Useful for for distorted Reflections on flat Surfaces.  
+Does NOT improve Performance!!!
+
+- **`$LinearWrite`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Disables SRGB conversion of Shader Results.
+
+- **`$EmissiveBlendEnabled`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enable emissive blend pass.
+
+- **`$EmissiveBlendBaseTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB or RGBA] The Texture used for the self-illumination. Can be colored or grayscale. Does not adopt the $baseTexture's color.
+
+- **`$EmissiveBlendTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transforms the $emissiveblendbaseTexture Texture. Must include all Values!
+
+- **`$EmissiveBlendScrollVector`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec2 | Float]  
+A matrix that controls the direction and speed the $emissiveblendTexture scrolls in. X (horizontal) and Y (vertical) respectively. A setting of 1 results in the Texture tiling every 1 second, 0.1 every 10 seconds. 0 is no scroll.
+
+- **`$EmissiveBlendStrength`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Controls the opacity of the effect. Ranges from 0 to 1; at 0, the effect is invisible, at 1, it is at full strength.
+
+- **`$EmissiveBlendTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] The Texture that scrolls by based on the flowmap and the scrolling speed parameter. Not mapped to a UV.
+
+- **`$EmissiveBlendTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+Color tint of the effect.
+
+- **`$EmissiveBlendFlowTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] Flowmap used for the $emissiveblendTexture.
+
+- **`$EmissiveBlend_NoFlowTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Only usable without flowTexture. Uses actual UV for Emission Texture.
+
+- **`$Time`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Allows you to hook a custom time based variable to the shader.
+
+- **`$MinimumLightAdditivePass`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables Minimum Light Additive Pass.
+
+- **`$MinimumLightTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Tint for the Pass. By Default 0
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
@@ -210,6 +352,21 @@ Blend between tint acting as a multiplication versus a replace, requires $blendt
 
 - **`$NormalTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 (INTERNAL PARAMETER) Carrier Parameter to avoid some Issues.
+
+- **`$EnvMapParallax`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+(INTERNAL PARAMETER) Enables Parallax Mapping
+
+- **`$EnvMapParallaxOBB1`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+(INTERNAL PARAMETER) The first line of the parallax correction OBB matrix
+
+- **`$EnvMapParallaxOBB2`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+(INTERNAL PARAMETER) The second line of the parallax correction OBB matrix
+
+- **`$EnvMapParallaxOBB3`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+(INTERNAL PARAMETER) The third line of the parallax correction OBB matrix
+
+- **`$EnvMapOrigin`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+(INTERNAL PARAMETER) The world space position of the env_cubemap being corrected
 
 **Deprecated Parameters:**  
 - **`$FlashlightTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  

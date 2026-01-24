@@ -151,6 +151,13 @@ Distance in units/inches from the eye at which water fog ends.
 - **`$LightmapWaterFog`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Allows the fog to receive Lightmaps, so that static objects can cast shadows onto the Waterfog. This must be enabled when the Map is compiled!
 
+- **`$HeightFogFactorType`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
+Forces a specific Height Fog Factor.  
+0 = Automatically detects based on ASW Shader Features.  
+1 = SDK FogFactor.  
+2 = ASW FogFactor.  
+
+
 - **`$NormalMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB] Normal Map.  
 [A] Scaling Factor for Refract and Reflect Intensity.

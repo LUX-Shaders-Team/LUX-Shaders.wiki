@@ -142,6 +142,11 @@ Frame Number for $BumpMap2.
 - **`$BumpTransform2`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
 Transforms the bump map Texture. Must include all Values!
 
+- **`$NoDiffuseBumpLighting`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Stops $BumpMap from affecting Diffuse Lighting.  
+Useful for for distorted Reflections on flat Surfaces.  
+Does NOT improve Performance!!!
+
 - **`$Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Detail Texture (See VDC for more Information).
 

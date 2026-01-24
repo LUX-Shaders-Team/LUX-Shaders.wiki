@@ -146,6 +146,9 @@ Whether or not we should disable Transparency for good.
 - **`$InverseDepthBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Flip DepthBlend so that Particles appear when they are NEAR Geometry instead of disappearing.
 
+- **`$AlphaFuncValue`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Overrides the default AlphaFunc Value for AlphaTesting
+
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 (INTERNAL PARAMETER) Used for things like $BaseAlphaEnvMapMask, $HalfLambert. etc.

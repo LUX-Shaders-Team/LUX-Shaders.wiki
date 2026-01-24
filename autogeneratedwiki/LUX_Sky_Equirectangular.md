@@ -1,10 +1,10 @@
 ## Shader -> LUX_Sky_Equirectangular  
 **Description:**  
-TODO:  
+A Sky Shader with support for so called HDRI Textures.  
 
 **Supported Geometry:**  
 Can be applied via Map Properties, Brushes and Models.  
-Although a bit cursed, may be used on animated Models..  
+Although a bit unconventional, may be used on animated Models as well.  
 
 **Usage:**   
 $BaseTexture for simple Equirectangular Projection.  

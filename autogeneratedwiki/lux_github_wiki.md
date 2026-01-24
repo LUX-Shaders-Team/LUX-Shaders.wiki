@@ -21,6 +21,9 @@ A quick reference for LUX Source Engine shaders descriptions and their parameter
 
 ---  
 ## LUX Shader List:  
+- [LUX_DistanceAlpha_Brush](LUX_DistanceAlpha_Brush)  
+- [LUX_DistanceAlpha_Model](LUX_DistanceAlpha_Model)  
+- [LUX_DistanceAlpha_Unlit](LUX_DistanceAlpha_Unlit)  
 - [LUX_Cloud](LUX_Cloud)  
 - [LUX_DecalModulate](LUX_DecalModulate)  
 - [LUX_EyeGlint](LUX_EyeGlint)  
@@ -36,11 +39,8 @@ A quick reference for LUX Source Engine shaders descriptions and their parameter
 - [LUX_UnlitTwoTexture](LUX_UnlitTwoTexture)  
 - [LUX_UnlitCombineTextures](LUX_UnlitCombineTextures)  
 - [LUX_VertexLitGeneric](LUX_VertexLitGeneric)  
-- [LUX_VolumeClouds](LUX_VolumeClouds)  
 - [LUX_Water](LUX_Water)  
 - [LUX_WindowImposter](LUX_WindowImposter)  
-- [LUX_WorldTwoTextureBlend](LUX_WorldTwoTextureBlend)  
-- [LUX_WorldVertexAlpha](LUX_WorldVertexAlpha)  
 - [LUX_WorldVertexTransition](LUX_WorldVertexTransition)  
 - [LUX_Cable_DX6](LUX_Cable_DX6)  
 - [LUX_Cable_DX8](LUX_Cable_DX8)  
@@ -50,11 +50,7 @@ A quick reference for LUX Source Engine shaders descriptions and their parameter
 - [LUX_Cable_Spline](LUX_Cable_Spline)  
 - [LUX_Core](LUX_Core)  
 - [LUX_Custom](LUX_Custom)  
-- [LUX_DISTANCEALPHA_BRUSH](LUX_DISTANCEALPHA_BRUSH)  
-- [LUX_DISTANCEALPHA_MODEL](LUX_DISTANCEALPHA_MODEL)  
-- [LUX_DISTANCEALPHA_UNLIT](LUX_DISTANCEALPHA_UNLIT)  
 - [LUX_Modulate](LUX_Modulate)  
-- [LUX_ShadowModel](LUX_ShadowModel)  
 - [LUX_ShatteredGlass](LUX_ShatteredGlass)  
 - [LUX_Sky_Complex](LUX_Sky_Complex)  
 - [LUX_Sky_Equirectangular](LUX_Sky_Equirectangular)  

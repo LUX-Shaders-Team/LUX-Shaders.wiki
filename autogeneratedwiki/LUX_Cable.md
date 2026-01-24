@@ -1,4 +1,4 @@
-## Shader -> LUX_Cable_Spline  
+## Shader -> LUX_Cable  
 **Description:**  
 A Shader used for Ropes and Cables made using keyframe_rope/move_rope Entities. (Note: Use LUX_Rope_Router instead).  
 
@@ -72,13 +72,13 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
 - **`$BumpMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[Texture | RGB or RGBA] -> Bump Map or Normal Map.
+[RGB] Bump Map or Normal Map.
 
 - **`$BumpFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-[Integer] -> Frame number for $BumpMap.
+Frame Var for $BumpMap.
 
 - **`$BumpTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-[Matrix] -> Transforms the $BumpMap texture. Must include all values!
+Transforms the $BumpMap. Must include all Values!
 
 - **`$NoAlphaInfluence`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Stop Vertex Lighting from affecting Alpha Output, makes Opacity Effects predictable.

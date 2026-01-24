@@ -1,18 +1,21 @@
 ## Shader -> LUX_Modulate  
 **Description:**  
-A shader used to modulate the colors of any pixels behind it.  
+A Shader that modulates Areas behind it.  
 
 **Supported Geometry:**  
-Brushes, Models and Displacements  
+Brushes, Models and Displacements.  
 
 **Usage:**   
-TODO: DES  
+By Default only $BaseTexture is used but the Shader has support for Vertex Lighting and Model Lightmaps.  
+By using $Mod2X the Shader can also brighten Areas instead of just darkening them.  
+The Alpha Channel of the BaseTexture masks the Effect.  
 
 **Limitations:**  
-TODO: DES  
+Cannot do Per-Pixel Lighting. Only Per-Texel and Per-Vertex.  
+Output of the Shader used for Modulation is in Gamma Space. This might alter Lighting a little bit..  
 
 **Performance:**  
-TODO: DES  
+Decently fast.  
 
 **Fallbacks:**  
 A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
@@ -116,32 +119,6 @@ Enables Depth Writes.
 - **`$Mod2X`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Output is treated as 0..2 Range. So Values below 0.5f will darken and above 0.5f will brighten the Background.
 
-- **`$BumpMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB] Bump Map or Normal Map.  
-[A] $NormalMapAlphaEnvMapMask, Default Mask for $Phong, etc.
-
-- **`$BumpFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Frame Number for $BumpMap.
-
-- **`$BumpTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transforms the $BumpMap Texture. Must include all Values!
-
-- **`$SSBump`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-If 1, $BumpMap is Self-Shadowing. Note that if you enable this, both BumpMaps for BlendTextures will be SS-Bumps!
-
-- **`$SSBumpMathFix`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Fixes Brightness of uncorrected SSBump's (See VDC for more Information).
-
-- **`$LightWarpTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB] Tints texels depending on their brightness (See VDC for more Information).  
-[A] Unused.
-
-- **`$LightWarpTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Frame Number for $LightWarpTexture
-
-- **`$LightWarpNoBump`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Allows lightwarp to be used with a forced $BumpMap (See VDC for more Information).
-
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 (INTERNAL PARAMETER) Used for things like $BaseAlphaEnvMapMask, $HalfLambert. etc.
@@ -154,9 +131,6 @@ Allows lightwarp to be used with a forced $BumpMap (See VDC for more Information
 
 - **`$Flags_Defined2`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 (INTERNAL PARAMETER) Stores whether a Flag2 is defined, used for IS_FLAG_DEFINED2, which is different from IS_FLAG_SET2.
-
-- **`$NormalTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-(INTERNAL PARAMETER) Carrier Parameter to avoid some Issues.
 
 **Deprecated Parameters:**  
 - **`$FlashlightTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  

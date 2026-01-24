@@ -1,29 +1,29 @@
-## Shader -> LUX_Spritecard  
+## Shader -> LUX_Sprite  
 **Description:**  
-[Supported: Particles] -> A Shader used for sprite cards that are used with Source's particle system.  
-VDC: https://developer.valvesoftware.com/wiki/Category:Shaders  
-  
+A Shader used for Sprites.  
 
 **Supported Geometry:**  
-No Info.  
+Intended for Sprites but *can* be used for simple enough flat Geometry.  
 
 **Usage:**   
-No Info.  
+Set a $SpriteRenderMode ( usually through Hammer ) and a $SpriteOrientation. See VDC for more Information.  
 
 **Limitations:**  
-No Info.  
+Does not receive Lighting.  
 
 **Performance:**  
-No Info.  
+Cheap, very cheap!  
 
 **Fallbacks:**  
-No Info.  
+A DXLevel below 90 will cause a Fallback to the Wireframe Shader.  
 
 **See Also:**  
-No Info.  
+Valve Developer Community: https://developer.valvesoftware.com/wiki/Category:Shaders  
+VDC Sprite Shader Page: https://developer.valvesoftware.com/wiki/Sprite  
 
 **D3D Information:**  
-No Info.  
+Shader uses SM3.0, DXLevel >= 95  
+  
 
 **Parameters:**  
 - **`$Color`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
@@ -71,80 +71,23 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 - **`$Debug_True`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
-- **`$DepthBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Fade at Intersection with Geometry.
+- **`$SpriteOrigin`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+The Origin of the Sprite
 
-- **`$DepthBlendScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Amplify or reduce DepthBlend fading. Lower Values cause more abrupt Transitions.
+- **`$SpriteOrientation`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+How the Sprite should orient itself in the World.
 
-- **`$Orientation`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-0 = Always face Camera.  
-1 = Rotate around Z-Axis.  
-2 = Parallel to Ground.
+- **`$SpriteRenderMode`** &nbsp;&nbsp;&nbsp;&nbsp;[String]  
+Modes: 0 to 9. See Shadercode for more Information, this is a little bit complicated.
 
-- **`$AddBaseTexture2`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Amount to blend second Texture into Frame by.
+- **`$IgnoreVertexColors`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+0 ( the Default ) forces Vertex Colors, this also includes Vertex Alpha!
 
-- **`$OverbrightFactor`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Overbright factor for Texture. For HDR effects.
+- **`$NosRGB`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Disable SRGB Conversions for this Sprite. This is enabled by Default.
 
-- **`$DualSequence`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Blend two separate animated Sequences.
-
-- **`$Sequence_Blend_Mode`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Defines the blend mode between the images un dual sequence particles. Modes: (0 = avg, 1 = alpha from first, rgb from 2nd, 2 = first over second).
-
-- **`$MaxLumFrameBlend1`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Instead of blending between Animationframes for the 1st Sequence, select Pixels based upon max. Luminance.
-
-- **`$MaxLumFrameBlend2`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Instead of blending between Animationframes for the 2nd Sequence, select Pixels based upon max. Luminance.
-
-- **`$RampTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB] If specified, the Red Values of the Image is used to Index this Ramp, to produce the Output Color.  
-[A] Unused.
-
-- **`$ZoomAnimateSeq2`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Amount of gradual Zoom between Frames, on the Second sequence. 2.0 will *double* the Size of a Frame over its Lifetime.
-
-- **`$ExtractGreenAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Use Factors to blend Green/Alpha Channels.
-
-- **`$AddOverBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Enables 'Over Operator' Blending also referred to as 'Standard Transparency', Does Result.rgb + (1.0 - Result.a) * Background
-
-- **`$AddSelf`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Amount of BaseTexture to additively blend in.
-
-- **`$BlendFrames`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Whether or not to smoothly blend between animated Frames.
-
-- **`$MinSize`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Minimum fractional Screensize of the Particle.
-
-- **`$StartFadeSize`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Fractional Screensize to start fading the Particle out.
-
-- **`$EndFadeSize`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Fractional Screensize to finish fading the Particle out.
-
-- **`$MaxSize`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Maximum fractional Screensize of the Particle.
-
-- **`$SplineType`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-0 = Not using Splines,  1 = Catmull-Rom.
-
-- **`$MaxDistance`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Maximum Distance the Particle will draw at.
-
-- **`$FarFadeInterval`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Interval over which to fade out far away Particles.
-
-- **`$Opaque`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Whether or not we should disable Transparency for good.
-
-- **`$InverseDepthBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Flip DepthBlend so that Particles appear when they are NEAR Geometry instead of disappearing.
+- **`$HDRColorScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Scales Results if HDR is Enabled, Artist Input for Brightness Scale.
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
