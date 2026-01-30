@@ -125,7 +125,7 @@ Just make sure you have the resulting Variable Names that the Functions from the
 
 #### Not using LUX Headers
 
-Follow existing Documentation. And improve it, because it's kinda bad ngl<br>
+Follow existing Documentation. And improve it, because it's kinda bad<br>
 See [the VDC Shader_Authoring Page](https://developer.valvesoftware.com/wiki/Shader_Authoring).
 
 ---
