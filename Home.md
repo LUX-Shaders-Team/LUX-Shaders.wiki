@@ -51,12 +51,11 @@ Provided are
 | `LUX_LightmappedReflective` | `LightmappedReflective` |
 | `LUX_Refract` | `Refract` |
 | `LUX_Rope_Router` | `N/A` |
-| ` LUX_Screenspace_General ` |  `Screenspace_General`  |
+| `LUX_Screenspace_General` |  `Screenspace_General`  |
 | `LUX_ShatteredGlass` | `ShatteredGlass` |
 | `LUX_Sky_Complex` | `N/A` |
 | `LUX_Sky_Equirectangular ` | `N/A` |
 | `LUX_Sky_Simple` | `Sky` |
-| `LUX_Sky` | `Sky` |
 | `LUX_Sky` | `Sky` |
 | `LUX_Sprite` | `Sprite` |
 | `LUX_Spritecard` | `Spritecard` |
@@ -65,8 +64,8 @@ Provided are
 | `LUX_Triplanar_Displacement` | `N/A` |
 | `LUX_Triplanar_Model` | `N/A` |
 | `LUX_UnlitCombineTextures` | `UnlitCombineTextures` |
-| `UnlitGeneric` | `UnlitGeneric` |
-| `UnlitTwoTexture` | `UnlitTwoTexture` |
+| `LUX_UnlitGeneric` | `UnlitGeneric` |
+| `LUX_UnlitTwoTexture` | `UnlitTwoTexture` |
 | `LUX_VertexLitGeneric` | `VertexLitGeneric` |
 | `LUX_Water` | `Water` |
 | `LUX_WindowImposter` | `WindowImposter` |
