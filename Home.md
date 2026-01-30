@@ -1,14 +1,45 @@
 ## ADD THE LUX LOGO HERE!
-This project is a replacement for the `materialsystem`, and as such, many modifications and new features have been added.
 
-This wiki serves as an introductory starting point to help you understand the fundamental concepts of the **LUX** environment.
+LUX is a Shader Modifaction for the [Source Engine](developer.valvesoftware.com/wiki/Source)<br>
+It serves as a drop-in Replacement for the MaterialSystem Folder.<br>
 
-## Overview
-### Shader information
-[Detail information about shader features, limitations, caveats and more.](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki/lux_github_wiki)
+This Wiki serves as a Reference Point for understanding how to work with the LUX Environment.<br>
 
-## How to make a Shader compatible with LUX
+### Shader Information
 
-## Debugging Shaders
+Each Shader comes with it's own Set of Documentation which you can find **[here](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki/lux_github_wiki)**.<br>
+Provided are
+- A basic Description of the Shader
+- What Geometry the Shader is meant to support
+- How to use the Shader or it's notable Features
+- A Performance Indicator
+- Notable Limitations
+- Fallbacks
+- Weblinks to official Documentations
+- Minimum D3D Support Level
 
-## Writing new Shaders on LUX
+### Replaced Shaders
+
+TODO : UNUSUARIO2
+
+### Notable Features
+
+This doesn't cover Everything LUX has to offer in Terms of Functionality.<br>
+But it's a good Start and shows some of the more complicated Features.<br>
+
+TODO : Shiro  
+See [Notable Features Page]()
+
+### Common Issues
+
+See [Common Issues]()
+
+### Debugging Methods in LUX
+
+TODO : Shiro  
+See [Debugging on LUX]()
+
+### Writing new Shaders on LUX
+
+TODO : Shiro  
+See [Writing a new Shader on LUX]()
