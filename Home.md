@@ -19,8 +19,60 @@ Provided are
 - Minimum D3D Support Level
 
 ### Replaced Shaders
+<details>
+<summary>Shader Replacement Table</summary>  
 
-TODO : UNUSUARIO2
+| LUX Shader | Stock Shader Equivalent (Source SDK 2013) |
+|------------|--------------|
+| `LUX_Black` | `N/A` |
+| `LUX_Bloom` | `N/A` |
+| `LUX_BlurFilterX` | `N/A` |
+| `LUX_BlurFilterY` | `N/A` |
+| `LUX_Cable_DX6` | `Cable_DX6` |
+| `LUX_Cable_DX7` | `Cable_DX7` |
+| `LUX_Cable_DX8` | `Cable_DX8` |
+| `LUX_Cable_DX9` | `Cable_DX9` |
+| `LUX_Cable_Spline` | `N/A` |
+| `LUX_Cable` | `N/A` |
+| `LUX_Cloud` | `Cloud` |
+| `LUX_Core` | `Core` |
+| `LUX_Custom` | `N/A` |
+| `LUX_DecalModulate` | `DecalModulate` |
+| `LUX_DistanceAlpha_Brush` | `N/A` |
+| `LUX_DistanceAlpha_Model` | `N/A` |
+| `LUX_Engine_Post` | `N/A` |
+| `LUX_Engine_Post` | `N/A` |
+| `LUX_EyeRefract` | `EyeRefract` |
+| `LUX_Eyes` | `Eyes` |
+| `LUX_Infected` | `N/A` |
+| `LUX_LightmappedGeneric_Decal` | `N/A` |
+| `LUX_LightmappedGeneric` | `LightmappedGeneric` |
+| `LUX_Modulate` | `Modulate` |
+| `LUX_LightmappedReflective` | `LightmappedReflective` |
+| `LUX_Refract` | `Refract` |
+| `LUX_Rope_Router` | `N/A` |
+| ` LUX_Screenspace_General ` |  `Screenspace_General`  |
+| `LUX_ShatteredGlass` | `ShatteredGlass` |
+| `LUX_Sky_Complex` | `N/A` |
+| `LUX_Sky_Equirectangular ` | `N/A` |
+| `LUX_Sky_Simple` | `Sky` |
+| `LUX_Sky` | `Sky` |
+| `LUX_Sky` | `Sky` |
+| `LUX_Sprite` | `Sprite` |
+| `LUX_Spritecard` | `Spritecard` |
+| `LUX_Teeth` | `Teeth` |
+| `LUX_Triplanar_Brush` | `N/A` |
+| `LUX_Triplanar_Displacement` | `N/A` |
+| `LUX_Triplanar_Model` | `N/A` |
+| `LUX_UnlitCombineTextures` | `UnlitCombineTextures` |
+| `UnlitGeneric` | `UnlitGeneric` |
+| `UnlitTwoTexture` | `UnlitTwoTexture` |
+| `LUX_VertexLitGeneric` | `VertexLitGeneric` |
+| `LUX_Water` | `Water` |
+| `LUX_WindowImposter` | `WindowImposter` |
+| `LUX_WorldVertexTransition` | `WorldVertexTransition` |  
+</details>
+
 
 ### Notable Features
 
@@ -40,3 +92,6 @@ See [Debugging on LUX](DebuggingMethods)
 ### Writing new Shaders on LUX
 
 See [Writing a new Shader on LUX](WritingShadersOnLux)
+
+### Index
+See [Index](Index)
