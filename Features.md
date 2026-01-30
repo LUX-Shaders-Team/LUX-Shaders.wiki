@@ -426,16 +426,16 @@ A specific Cubemap has to be specified instead for the Game to load it as an Env
 It is also possible to just define an EnvMapSphere as the $EnvMap as well.<br>
 <br>
 This was mainly added to solve some Issues that Half-Life:Source has with Barneys Helmet.<br>
-Specifically in Half-Life Source his Helmet was a bit broken.
+Specifically in Half-Life Source his Helmet was a bit broken.<br>
 
-Original Half-Life
+Original Half-Life<br>
 ![LUX](Images/Barney_HalfLife.png)
 ![LUX](Images/Barney_HL1.png)
 
-Half-Life:Source
+Half-Life:Source<br>
 ![LUX](Images/Barney_HalfLifeSource.png)
 
-In LUX
+In LUX<br>
 ![LUX](Images/Barney_LUX.png)
 ![LUX](Images/Barney_LUX2.jpg)
 
@@ -451,7 +451,7 @@ which warps the Lighting around the Model.<br>
 This Parameter disables that Behaviour and some People really like this.<br>
 lux_phong_defaulthalflambert can also be used to apply this on a Global Level.<br>
 If defaulthalflambert it will check $PhongDisableHalfLambert
-Otherwise it will use $HalfLambert instead.
+Otherwise it will use $HalfLambert instead.<br>
 
 ![LUX](Images/PhongHalfLambert1.jpg)
 ![LUX](Images/PhongHalfLambert2.jpg)
@@ -465,7 +465,7 @@ They tell Artists via the Console about Issues that Materials have.<br>
 Ironically there is so many Stock Materials Issuess that no one was ever aware of,<br>
 that the Console kinda gets blasted from the getgo. Have fun fixing that!<br>
 
-This will be hidden when not under Developer > 0
+This will be hidden when not under Developer > 0<br>
 ![LUX](Images/VLGParameterDebugger.png)
 
 ---
