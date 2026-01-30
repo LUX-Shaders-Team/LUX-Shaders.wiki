@@ -27,7 +27,7 @@ TODO : UNUSUARIO2
 This doesn't cover Everything LUX has to offer in Terms of Functionality.<br>
 But it's a good Start and shows some of the more complicated Features.<br>
 
-See [Notable Features Page](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki/Features)
+See [Notable Features Page](Features)
 
 ### Common Issues
 
