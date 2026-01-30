@@ -21,6 +21,9 @@ Shoutouts to **[Akabenko](https://github.com/Akabenko)** for accomplishing incre
 LUX_Custom is a Solution to the inherent Limitations of Screenspace_General.<br>
 You can find a Standalone Setup to be used on Games/Mods using LUX [here](https://github.com/LUX-Shaders-Team/LUX-Shaders-Custom).<br>
 
+Blue Marble
+![LUX](Images/CustomShaderShader.jpg)
+
 ---
 
 ### Using LUX as a Base
@@ -125,7 +128,7 @@ Just make sure you have the resulting Variable Names that the Functions from the
 
 #### Not using LUX Headers
 
-Follow existing Documentation. And improve it, because it's kinda bad<br>
+Follow existing Documentation. And improve it, maybe. It's not that good..<br>
 See [the VDC Shader_Authoring Page](https://developer.valvesoftware.com/wiki/Shader_Authoring).
 
 ---

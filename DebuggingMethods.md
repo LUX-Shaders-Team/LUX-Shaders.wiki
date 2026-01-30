@@ -24,7 +24,7 @@ UNLESS you write a *new* Value to c0.<br>
 <br>
 NOTE: Might not work correctly with projected Texture Passes.<br>
 
-IMAGES
+![LUX](Images/DebugDynamicState.png)
 
 ---
 
@@ -60,7 +60,7 @@ Usually CBaseShader is used by every Shader so setting a Breakpoint there doesn'
 Once VS stopped in CBaseShader:: you can step through slowly or use actual breakpoints in your Shaders C++ Code.<br>
 From which you can then verify if your C++ Code is working correctly.<br>
 
-IMAGES
+![LUX](Images/DebugBreakPoint.png)
 
 ---
 

@@ -346,6 +346,8 @@ Aside from that, all the ConVars have been renamed because their Names didn't ma
 You can find them under lux_enginepost_ now, together with some new Stuff.<br>
 Here's hoping no one tried to modify these with a ConCommand Entity..<br>
 
+![LUX](Images/EnginePostDesaturated.jpg)
+
 ---
 ### Custom-Shader Shader (CSS)
 
@@ -357,6 +359,13 @@ Custom .vcs Shader Files for complex Geometry Types can be applied.<br>
 It supports Brushes, Overlays, Models, Displacements, Particles, and more.<br>
 <br>
 LUX comes with Template .fxc Files for this Shader, that predefine a Combo Layout.<br>
+
+"CSS" in TF2C during Testing
+![LUX](Images/CustomShaderShader.jpg)
+
+Works in Multiplayer when .vcs Files are packed into the Map.<br>
+Thanks for testing this with me, Azzy!
+![LUX](Images/CustomShaderShaderMultiplayer.jpg)
 
 ---
 ### Console-based Constant Register Debugging
