@@ -1,5 +1,6 @@
 ## Features
 
+---
 ### DecalModulate Underwater Fix
 
 The Stock Shader outputs the Waterfogfactor to DestAlpha when beneath Water.<br>
@@ -7,9 +8,10 @@ This would be correct on other Shaders. But not for this one.<br>
 DestAlpha should be the Opacity Value of the BaseTexture, used for Alphatesting.<br>
 By accounting for this, LUX solves the Issue of Decals underwater not looking correct.<br>
 
-[Stock](Images/DecalModulateWaterFog_Stock.jpg)
-[LUX](Images/DecalModulateWaterFog_LUX.jpg)
+![Stock](Images/DecalModulateWaterFog_Stock.jpg)
+![LUX](Images/DecalModulateWaterFog_LUX.jpg)
 
+---
 ### Cubemaps
 
 #### $EnvMapLightScale
@@ -20,16 +22,10 @@ Very useful, as by Default Objects with EnvMaps appear to "glow" in the Dark.<br
 
 LUX allows this Feature to be used on other Shaders too!<br>
 
-IMAGES
+![LUX](Images/EnvMapLightScale1.jpg)
+![LUX](Images/EnvMapLightScale2.jpg)
 
-VertexLitGeneric<br>
-
-ShatteredGlass<br>
-
-LightmappedGeneric<br>
-
-Cheap Water<br>
-
+---
 ### Water
 
 #### $LightmapWaterFog Support
@@ -38,7 +34,8 @@ An Alien Swarm Feature.<br>
 It causes the Fog Intensity to be modulated by the Lightmap of the Watersurface.<br>
 This Effect was used for the Swamp Water in Left 4 Dead 2.<br>
 
-IMAGES
+![LUX](Images/LightmapWaterFog1.jpg)
+![LUX](Images/LightmapWaterFog2.jpg)
 	
 #### $FlowMap Support
 
@@ -48,7 +45,7 @@ Traditionally the Water Surface only has one way it can go,<br>
 making it hard to have complex Water Systems on a Map.<br>
 Usually it will flow in a general Direction or doesn't flow at all.<br>
 
-IMAGES
+( No Images for this right now )<br>
 
 #### SDK and ASW FogFactor
 
@@ -63,7 +60,13 @@ They way this is implemented is admittedly a bit cursed,<br>
 ( LUX introduces no Client Code, there are better Ways to do this with Client Code ).<br>
 and due to that all Water Materials in a Scene must have the same FogFactorType.<br>
 
-IMAGES
+The FogFactors visualised.<br>
+![LUX](Images/WaterFogType1.jpg)
+![LUX](Images/WaterFogType2.jpg)
+
+Here's why this is Important.<br>
+![SDK FogFactor](Images/WaterFogType_SDK.jpg)
+![ASW FogFactor](Images/WaterFogType_ASW.jpg)
 
 #### Expensive Water Hammer Preview
 
@@ -77,9 +80,10 @@ It also modifies the way Fresnel is done so it's more accurate to the In-Game Va
 <br>
 This Feature is best used with Water Materials that don't have a Refraction Component.<br>
 
-IMAGES
+![LUX](Images/ExpensiveWaterHammerPreview.png)
 
-### Left 4 Dead Shaders
+---
+### Left 4 Dead related
 
 #### Left 4 Dead 2 Infected Shader
 
@@ -107,7 +111,7 @@ Zappy's Source Filmmaker Guide documents default Values for Shader Parameters.<b
 <br>
 Big thank you to Fortress Connected, and Zeldaboy14 for testing the Shader on their Mod Projects respectively!<br>
 
-IMAGES
+![LUX](Images/InfectedShader1.jpg)
 
 #### Black Shader
 
@@ -123,8 +127,13 @@ $Translucent and $Additive are now properly considered.<br>
 This turns out to be specifically important for L4D2 Maps.<br>
 c11m1_greenhouse is a good Example of this.<br>
 
-IMAGES
+#### General Compatability
 
+All the Features above culminate in massive Differences when using actual L4D Materials.<br>
+![LUX](Images/c11m1_greenhouse_stock.png)
+![LUX](Images/c11m1_greenhouse_lux.png)
+
+---
 ### LightmappedGeneric
 
 #### Brush Phong
@@ -132,22 +141,36 @@ IMAGES
 Some Projects have previously done Phong on Brushes,<br>
 but Phong like this was always constrained to DLights and projected Textures.<br>
 
+![LUX](Images/BrushPhong1.jpg)
+![LUX](Images/BrushPhong2.jpg)
+
 LUX extracts the dominant Light Direction from the existing directional Lightmaps.<br>
 ( I don't know actually if what I'm doing has ever been explored to this Level.. )<br>
 Yes, the same Lightmaps that have been available since Half-Life 2.<br>
 Now there are some Limitations with this, and well.. it's quite the Hack.<br>
 But this is the Nr.1 Thing that People complained about with existing Brush Phong Implementations, like those in Mapbase or Garrys Mod.<br>
+
+![LUX](Images/BrushPhong3.jpg)
+![LUX](Images/BrushPhong4.jpg)
+
 All of us ( multiple Mod Projects ) agreed that this looks better than it is allowed to be.<br>
 This previously used the same Method for Phong as Valve,<br>
 late into TF2C Development this was replaced with Blinn-Phong.<br>
 This was done because the $Phong as we know it doesn't play nicely with wider Area Lighting.<br>
 
+![LUX](Images/BrushPhong5.jpg)
+![LUX](Images/BrushPhong6.jpg)
+
 Note that these Images use the force-ConVars.<br>
 Artists can make proper Texture Maps for them, similar to VertexLitGeneric.<br>
 ( I didn't have the Time to do that )<br>
 
-IMAGES
+![LUX](Images/BrushPhong7.jpg)
+![LUX](Images/BrushPhong8.jpg)
 
+All of these Images are from the Aquarius Map in Team Fortress 2.<br>
+
+---
 ### Modulate Shader Lighting Support
 
 Something people always tried to do with the Modulate Shader, is apply Lighting.<br>
@@ -156,16 +179,19 @@ Why do that when there is a better way?<br>
 The LUX Modulate Shader allows for Vertex Lighting and Lightmaps.<br>
 ( I forgot about Per-Pixel Lighting, oops )<br>
 
-IMAGES
+( No Images for this right now )<br>
 
+---
 ### Parallax Corrected Cubemaps (PCC) Support
 
 In order to properly support Mapbase, this was a must have.<br>
 Considering this has been widespread I won't describe what it is.<br>
 Cubemaps get aligned using a bounding box.<br>
 
-IMAGES
+![LUX](Images/ParallaxCorrectedCubemaps1.jpg)
+![LUX](Images/ParallaxCorrectedCubemaps2.jpg)
 
+---
 ### Core Shader Position Fix
 
 The Stock Core Shader hardcodes a very specific Position for it's Normal.<br>
@@ -178,8 +204,9 @@ This means no VMT Mods are required and this Fix will just work out of the Box.<
 There is a better Solution for this, which is getting the Origin from the Model Matrix.<br>  
 Didn't have time to do it, consider it a todo or something.<br>
 
-IMAGES
+![LUX](Images/CoreShader.jpg)
 
+---
 ### Cable Shader
 
 #### Proper Translucency Options
@@ -194,7 +221,7 @@ AlphaTestReference wasn't exposed so there was nothing you could about it.<br>
 ( It is now exposed )<br>
 This allows for actual transparency and translucency for the Cable Shader.<br>
 
-IMAGES
+( No Images for this right now )<br>
 
 #### SplineRope Support
 
@@ -209,6 +236,7 @@ This makes sense for Powerlines as they will always be somewhat lit from above.<
 I made it a Parameter. As it should always have been.<br>
 You can also just disable Lighting altogether with $NoLightDirInfluence.<br>
 
+---
 ### Bumpmapped Overlays
 
 Turns out Overlays always had Lightmap Coordinates and the bumped Lightmap Offsets.<br>
@@ -217,8 +245,13 @@ LightmappedGeneric_Decal can now account for this if you indicate it is a Overla
 That being said, you can now bumpmap Overlays.<br>
 The Map must be compiled with the Material beneath it using a $BumpMap.<br>
 
-IMAGES
+Stock without BumpMaps
+![Stock](Images/BumpedOverlaysStock.jpg)
 
+LUX with BumpMaps
+![LUX](Images/BumpedOverlaysLUX.jpg)
+
+---
 ### Radial Fog
 
 Radial Fog is by default supported now, because the TF2SDK has it.<br>
@@ -226,8 +259,9 @@ Mapbase Mods running on SDK2013SP previously relied on Shaders to allow for this
 It's a ConVar now for both ( lux_radialfog ).<br>
 What's more you can dynamically switch between them using said ConVar.<br>
 
-IMAGES?
+( No Images for this right now )<br>
 
+---
 ### $ReceiveProjectedTexture
 
 For some Reason some Shaders on the VDC have $Translucent documented as,<br>
@@ -238,12 +272,14 @@ To alleviate this and because it should always have been a default Option,<br>
 $ReceiveProjectedTexture has been introduced.<br>
 I don't think I have to explain what it does..(?)<br>
 
+---
 ### Triplanar Shaders as a replacement for $Seamless
 
 Shaders previously using $Seamless now fall back to the Triplanar Variant.<br>
 Now the Seamless Stuff will still work ( Remapped to Triplanar ),<br>
 but you also get the legendary 3d-xforms stock Code was talking about.<br>
 
+---
 ### .vcs Debug Reloads
 
 By setting mat_queue_mode 0 and running lux_vcshotreloads_toggle,<br>
@@ -262,6 +298,7 @@ Shaders took forever to compile.. Until LUX!<br>
 The biggest Influence on development Time had become Load Times.<br>
 .vcs Reloads solve this Problem.<br>
 
+---
 ### Equirectangular (HDRI) Sky Shader
 
 Unfortunately the Game renders with six separate Materials for the Skybox.<br>
@@ -271,8 +308,9 @@ This also allows for some crazy Resolutions if used correctly<br>
 Under other Things.<br>
 It can be applied to in-Level Geometry as well, Models or whatever.<br>
 
-IMAGES
+( No Images for this right now )<br>
 
+---
 ### Refract Shader
 
 #### Inverted Normals
@@ -292,8 +330,9 @@ This is a Feature Portal 2 has for it's Refract Shader, used by some Lamp Model.
 It doesn't look quite 1:1, so I added a N.L Term.<br>
 It looks much closer now to Portal 2, still not perfect though. Usable enough.<br>
 
-IMAGES
+![LUX](Images/Portal2Refract.jpg)
 
+---
 ### Engine_Post Changes
 
 Alien Swarm has a bunch of Engine_Post Changes necessary for Mapbase.<br>
@@ -301,10 +340,13 @@ The Vomit Effect it has for L4D2 has also been ported.<br>
 LUX doesn't ship any Textures, bla bla Policy and Stuff.<br>
 It will still automatically load the Texture if you have it though.<br>
 
+![LUX](Images/EnginePostVomit.jpg)
+
 Aside from that, all the ConVars have been renamed because their Names didn't make any sense.<br>
 You can find them under lux_enginepost_ now, together with some new Stuff.<br>
 Here's hoping no one tried to modify these with a ConCommand Entity..<br>
 
+---
 ### Custom-Shader Shader (CSS)
 
 Something very useful for Multiplayer Mods or Mapping Competitions.<br>
@@ -316,6 +358,7 @@ It supports Brushes, Overlays, Models, Displacements, Particles, and more.<br>
 <br>
 LUX comes with Template .fxc Files for this Shader, that predefine a Combo Layout.<br>
 
+---
 ### Console-based Constant Register Debugging
 
 Running Framecapture Software to check Constant Buffers is a bit tedious.<br>
@@ -323,13 +366,16 @@ So a Way was introduced to look at what the C++ is trying to send to the Shader.
 This will spew some Warnings when Samplers are enabled but nothing was sent there,<br>
 and when Samplers don't get enabled but something does get sent there!<br>
 
+![LUX](Images/DebugDynamicState.png)
 
+---
 ### Alternative Luminance Weights
 
 Traditionally Source uses the 'NTSC Analog Television Standard' Luminance Weights.<br>
 LUX gives you the Option to use the Rec. 709 HDTV ones instead.<br>
 This is mostly used for making an Image appear greyscale, so a very minor Difference.<br>
 
+---
 ### $DynamicNoDraw
 
 Turns out that $No_Draw causes unintended Side-Effects..<br>
@@ -342,6 +388,7 @@ So $DynamicNoDraw was introduced.<br>
 A Solution to the Problem was already figured out by the Time it was implemented.<br>
 Maybe it will be useful for someone else.<br>
 
+---
 ### VertexLitGeneric
 
 #### $EnvMapLerp (Time based Cubemap Interpolation)
@@ -359,7 +406,7 @@ And when they do, they usually tune down the intensity a LOT to make it less obv
 This should somewhat address that Problem ( for VertexLitGeneric anyways )<br>
 Note that more complicated Effects like Position-based lerps isn't really feasible from just Shader Code.<br>
 
-Video ?
+( No Video for this right now )<br>
 
 #### $EnvMapSphere
 
@@ -370,8 +417,21 @@ A specific Cubemap has to be specified instead for the Game to load it as an Env
 It is also possible to just define an EnvMapSphere as the $EnvMap as well.<br>
 <br>
 This was mainly added to solve some Issues that Half-Life:Source has with Barneys Helmet.<br>
+Specifically in Half-Life Source his Helmet was a bit broken.
 
-IMAGES
+Original Half-Life
+![LUX](Images/Barney_HalfLife.png)
+![LUX](Images/Barney_HL1.png)
+
+Half-Life:Source
+![LUX](Images/Barney_HalfLifeSource.png)
+
+In LUX
+![LUX](Images/Barney_LUX.png)
+![LUX](Images/Barney_LUX2.jpg)
+
+Not sure what caused the discoloration.<br>
+But at least the Reflection looks correct now.<br>
 
 #### $PhongDisableHalfLambert
 
@@ -384,7 +444,8 @@ lux_phong_defaulthalflambert can also be used to apply this on a Global Level.<b
 If defaulthalflambert it will check $PhongDisableHalfLambert
 Otherwise it will use $HalfLambert instead.
 
-IMAGES
+![LUX](Images/PhongHalfLambert1.jpg)
+![LUX](Images/PhongHalfLambert2.jpg)
 
 #### Parameter Debugger
 
@@ -393,10 +454,12 @@ that Warning Messages have been implemented for many of them.<br>
 <br>
 They tell Artists via the Console about Issues that Materials have.<br>
 Ironically there is so many Stock Materials Issuess that no one was ever aware of,<br>
-that the Console kinda gets blasted from the getgo. Have fun fixing that.<br>
+that the Console kinda gets blasted from the getgo. Have fun fixing that!<br>
 
-IMAGES
+This will be hidden when not under Developer > 0
+![LUX](Images/VLGParameterDebugger.png)
 
+---
 ### 'Eyes' Shader Cloak Support
 
 ( Not EyeRefract )
@@ -407,6 +470,7 @@ An Issue that this presented is the Spy's Cloak.<br>
 Since the original Shader didn't support cloak, they wouldn't fade out.<br>
 They just went poof and disappeared after the Rest already faded.<br>
 
-IMAGES
+![LUX](Images/EyesShader2.png)
+![LUX](Images/EyesShader1.png)
 
-### 
+---
