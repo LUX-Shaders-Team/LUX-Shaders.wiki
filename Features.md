@@ -245,10 +245,10 @@ LightmappedGeneric_Decal can now account for this if you indicate it is a Overla
 That being said, you can now bumpmap Overlays.<br>
 The Map must be compiled with the Material beneath it using a $BumpMap.<br>
 
-Stock without BumpMaps
+Stock without BumpMaps<br>
 ![Stock](Images/BumpedOverlaysStock.jpg)
 
-LUX with BumpMaps
+LUX with BumpMaps<br>
 ![LUX](Images/BumpedOverlaysLUX.jpg)
 
 ---
