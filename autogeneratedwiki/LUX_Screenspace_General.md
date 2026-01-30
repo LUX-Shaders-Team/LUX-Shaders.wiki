@@ -56,9 +56,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -142,16 +145,16 @@ Sets PixelShader Constant c3's z Component.
 Sets PixelShader Constant c3's w Component.
 
 - **`$Texture1`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB | RGBA] Texture that will be on s1.
+[RGBA] Texture that will be on s1.
 
 - **`$Texture2`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB | RGBA] Texture that will be on s2.
+[RGBA] Texture that will be on s2.
 
 - **`$Texture3`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGB | RGBA] Texture that will be on s3.
+[RGBA] Texture that will be on s3.
 
 - **`$Alpha_Blend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-[Boolean] -> Whether or not to use Alpha Blending ( $Translucent but different Name ).
+Whether or not to use Alpha Blending ( $Translucent but different Name ).
 
 - **`$X360AppChooser`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Ancient Parameter only kept for backwards compatibility.  

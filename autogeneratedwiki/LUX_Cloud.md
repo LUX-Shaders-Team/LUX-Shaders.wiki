@@ -54,9 +54,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -71,19 +74,20 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
 - **`$CloudAlphaTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGBA] Cloud Alpha Texture. (acts like a Mask).
+[RGB] Modulation for Visible Color.  
+[A] Modulation for Opacity.
 
 - **`$CloudAlphaTextureTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transforms the BaseTexture. Must include all Values!
+Transforms the $CloudAlphaTexture. Must include all Values!
 
 - **`$CloudAlphaTexture_UseTexCoord0`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Use TexCoord0 instead of TexCoord1.
 
 - **`$CloudScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec2 | Float]  
-Two-Dimensional Scalar for the $BaseTextureTransform. Works similar to $detailscale on other Shaders.
+Two-Dimensional Scalar for the $BaseTextureTransform. Works similar to $DetailScale on other Shaders.
 
 - **`$MaskScale`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec2 | Float]  
-Two-Dimensional Scalar for the $CloudAlphaTexture. Unlike $BaseTexture, this one does not have a related Matrix Texture-Transform-Parameter.
+Two-Dimensional Scalar for the $CloudAlphaTexture.
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  

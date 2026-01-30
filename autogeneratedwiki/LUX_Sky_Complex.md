@@ -59,9 +59,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -79,7 +82,8 @@ Whether or not the Keyword from the lux_debug_material ConVar matched with the M
 Uncompressed Color Data. ( aka $BaseTexture ), despite the name this doesn't have to be an HDR [RGBA16161616F | RGBA16161616] Format
 
 - **`$HDRCompressedTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-[RGBA] -> RGBS (Read: RGBM) Compressed HDR Texture. Takes priority over $HDRBaseTexture unless mat_use_compressed_hdr_textures is 0.
+[RGBa] RGBS (Read: RGBM) Compressed HDR Texture.  
+Takes priority over $HDRBaseTexture unless mat_use_compressed_hdr_textures is 0.
 
 - **`$HDRCompressedTexture0`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 1/3 specially compressed Textures (Method B)

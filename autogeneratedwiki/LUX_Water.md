@@ -71,9 +71,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -230,7 +233,7 @@ Modifies flow speed without affecting the amount of distortion.
 [G] is not a typo.. This should really be using [R], but it isn't!
 
 - **`$Flow_Noise_Scale`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-How many times to fit the noise texture into the normal map. Typically around 0.01.
+How many times to fit the noise Texture into the normal map. Typically around 0.01.
 
 - **`$Flow_Debug`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Allows you to display the current $FlowMap. See also the ConVar: LUX_Water_DebugFlowmaps

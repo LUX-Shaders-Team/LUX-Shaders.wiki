@@ -49,9 +49,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -97,19 +100,19 @@ Min/max fresnel range and exponent for VertexLitGeneric.
 
 - **`$NormalMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB] Normal Map.  
-[A] Refract Scale, EnvMapMask and Opacity Output..
+[A] Refract Scale, EnvMapMask and Opacity.
 
 - **`$BumpFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Frame Number for $BumpMap / $NormalMap.
+Frame Number for $NormalMap.
 
 - **`$BumpTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-Transforms the $BumpMap or $NormalMap texture. Must include all Values!
+Transforms the $BumpMap or $NormalMap Texture. Must include all Values!
 
 - **`$RefractAmount`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 How Strong Refractions should be
 
 - **`$RefractTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
-Tints the Diffuse part of the Result ( Refracted Background )
+Tints the Diffuse Part of the Result ( Refracted Background )
 
 - **`$Time`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 Allows you to hook a (optional) custom Time-Variable to the Shader.

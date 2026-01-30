@@ -55,9 +55,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -233,28 +236,30 @@ Tints $Detail. Note: expect a RGB Value, like [1 0 0] (See VDC for more Informat
 Frame Number for $Detail.
 
 - **`$DesaturateWithBaseAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-If used, the $BaseTexture's Alpha Channel will be used as a Mask to de-saturate the $BaseTexture's Color. 1.0 will result in 0% Saturation.
+If used, the $BaseTexture's Alpha Channel will be used as a Mask to desaturate the $BaseTexture's Color. 1.0 will result in 0% Saturation.
 
 - **`$BlendTintByBaseAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Use the base alpha to blend in the $color modulation.
+Use the BaseTextures Alpha Channel to blend in Tint Parameters.
 
 - **`$BlendTintColorOverBase`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Blend between tint acting as a multiplication versus a replace, requires $blendtintbybasealpha.
+Blend between Tint acting as a Multiplier versus a Replacement, requires $BlendTintByBaseAlpha.
 
 - **`$IllumFactor`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Modifies the amount the teeth are brightened or darkened by. Default 1. (Note: Usually set by proxies).
+Modulates the Amount that the Teeth are brightened or darkened by.  
+Default 1. ( Usually set by Proxies ).
 
 - **`$Forward`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
-Forward direction vector for teeth lighting. (Note: Usually set by proxies).
+Forward Direction for Teeth Lighting. ( Usually set by Proxies ).
 
 - **`$Intro`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Activates Special variant used for the episode 1 Intro. Adds another shader pass.
+Activates a special Variant used for the Episode 1 Intro. Adds another Shader Pass.
 
 - **`$EntityOrigin`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
-Requires $intro 1. World-space location of the entity, required to correctly animate the warp.
+Requires $Intro 1. World-space location of the entity, required to correctly animate the Warp.
 
 - **`$WarpParam`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Requires $intro 1. How far into the warp animation we are. Animation Parameter with a range of 0 to 1
+Requires $Intro 1. How far into the Warp Animation we are.  
+Animation Parameter with a Range of 0 to 1.
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  

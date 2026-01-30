@@ -55,9 +55,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -70,6 +73,97 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 
 - **`$Debug_True`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
+
+- **`$Iris`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] Iris Color.  
+[A] Cornea Noise on EyeRefract.  
+[A] Lerp Factor for $BaseTexture on Eyes.
+
+- **`$IrisFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
+Frame Number for $Iris
+
+- **`$EyeOrigin`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Center of the Eye Ball that this Material controls.  
+ Probably set automatically!
+
+- **`$IrisU`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+WorldSpace-Position TexCoord U Matrix
+
+- **`$IrisV`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+WorldSpace-Position TexCoord V Matrix
+
+- **`$Intro`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables an Effect made for the Half-Life 2 Episode 1 Intro.
+
+- **`$EntityOrigin`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Requires $Intro. Should be the Center of the Model in World Space.
+
+- **`$WarpParam`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Intended to use CurTime.
+
+- **`$Glint`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] Additive Glint Color. ( This behaves similar to $DetailBlendMode 5 ).  
+[A] Nothing.
+
+- **`$GlintFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
+Frame Var for $GlintFrame.
+
+- **`$GlintU`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+WorldSpace-Position TexCoord U Matrix
+
+- **`$GlintV`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec4 | Float]  
+WorldSpace-Position TexCoord V Matrix
+
+- **`$EyeUp`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Up Vector for the Eyes. Changes how the Normal Map behaves.
+
+- **`$EmissiveBlendEnabled`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enable emissive blend pass.
+
+- **`$EmissiveBlendBaseTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB or RGBA] The Texture used for the self-illumination. Can be colored or grayscale. Does not adopt the $baseTexture's color.
+
+- **`$EmissiveBlendTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Transforms the $emissiveblendbaseTexture Texture. Must include all Values!
+
+- **`$EmissiveBlendScrollVector`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec2 | Float]  
+A matrix that controls the direction and speed the $emissiveblendTexture scrolls in. X (horizontal) and Y (vertical) respectively. A setting of 1 results in the Texture tiling every 1 second, 0.1 every 10 seconds. 0 is no scroll.
+
+- **`$EmissiveBlendStrength`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Controls the opacity of the effect. Ranges from 0 to 1; at 0, the effect is invisible, at 1, it is at full strength.
+
+- **`$EmissiveBlendTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] The Texture that scrolls by based on the flowmap and the scrolling speed parameter. Not mapped to a UV.
+
+- **`$EmissiveBlendTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+Color tint of the effect.
+
+- **`$EmissiveBlendFlowTexture`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
+[RGB] Flowmap used for the $emissiveblendTexture.
+
+- **`$EmissiveBlend_NoFlowTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
+Only usable without flowTexture. Uses actual UV for Emission Texture.
+
+- **`$Time`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Allows you to hook a custom time based variable to the shader.
+
+- **`$MinimumLightAdditivePass`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables Minimum Light Additive Pass.
+
+- **`$MinimumLightTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Vec3 | Float]  
+Tint for the Pass. By Default 0
+
+- **`$CloakPassEnabled`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Enables cloak render in a second pass
+
+- **`$CloakFactor`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+Range: 0.00 = fully visible, 1.00 = fully invisible.
+
+- **`$CloakColorTint`** &nbsp;&nbsp;&nbsp;&nbsp;[Vector | Color]  
+Colors the refraction effect.
+
+- **`$RefractAmount`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
+How strong the refraction effect should be when the Material is partially cloaked.
 
 **Internal Parameters:**  
 - **`$Flags`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  

@@ -65,9 +65,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -82,22 +85,25 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
 - **`$NormalMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-normal map
+[RGB] Normal Map.  
+[A] Mask for Refraction.
 
 - **`$BumpFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-frame number for $normalmap
+Frame Number to be used with $NormalMap
 
 - **`$BumpTransform`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-$normalmap texcoord transform
+Transforms the $NormalMap. Must include all Values!
 
 - **`$NormalMap2`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
-normal map
+[RGB] Normal Map.  
+[A] Mask for Refraction.  
+Modulated with the $NormalMap.
 
 - **`$BumpFrame2`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-frame number for $normalmap
+Frame Number to be used with $NormalMap2
 
 - **`$BumpTransform2`** &nbsp;&nbsp;&nbsp;&nbsp;[Matrix]  
-$normalmap texcoord transform
+Transforms the $NormalMap2. Must include all Values!
 
 - **`$RefractAmount`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 The Strength of the Refraction Effect.
@@ -117,19 +123,21 @@ Enables Fresnel based Fade of the Refraction.
 Tints the Refraction on a per-Texel basis.
 
 - **`$RefractTintTextureFrame`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-Frame Var for $RefractTintTexture.
+Frame Number to be used with $RefractTintTexture.
 
 - **`$NoWriteZ`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
-0 == write z, 1 = no write z
+0 = Write Depth.  
+1 = Don't write Depth.
 
 - **`$Masked`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-mask using dest alpha
+Mask the Result using Destination Alpha.
 
 - **`$VertexColorModulate`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Use the vertex color to effect refract color. alpha will adjust refract amount
+Use the Vertex Color to influence the Color of Refraction.  
+Alpha will adjust the amount of Refraction.
 
 - **`$ForceAlphaWrite`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Force the material to write alpha to the dest buffer
+Force the Material to write Alpha into the the Result.
 
 - **`$MagnifyEnable`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Enable the magnification of the refracted $BaseTexture.
@@ -147,7 +155,7 @@ Applies a Parallax Mapping Effect to $BaseTexture.
 The Distance away from the Surface that the $BaseTexture should be at.
 
 - **`$FlipNormal`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Flips the Normal Vector's Z Direction. Useful for Weapon Scopes using Cubemaps.
+Flips the Normal Maps Z Direction. Useful for Weapon Scopes that need $EnvMap.
 
 - **`$EnvMap`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB] Set the cubemap for this Material.

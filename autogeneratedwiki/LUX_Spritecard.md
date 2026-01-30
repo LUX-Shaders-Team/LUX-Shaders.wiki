@@ -55,9 +55,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -145,6 +148,9 @@ Whether or not we should disable Transparency for good.
 
 - **`$InverseDepthBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Flip DepthBlend so that Particles appear when they are NEAR Geometry instead of disappearing.
+
+- **`$Mod2X`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Modulates the Background. Colors above Grey will brighten the Background, below they will darken them.
 
 - **`$AlphaFuncValue`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
 Overrides the default AlphaFunc Value for AlphaTesting

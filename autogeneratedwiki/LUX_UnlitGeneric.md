@@ -55,9 +55,12 @@ Compared to $Alpha ( Sometimes used by the System or Proxies ), $Alpha2 can be u
 Specifies the threshold Alpha Value at which the Surface should be transparent instead of opaque.  
 Most Shaders use the GEQUAl AlphaFunc.. Where Alpha Values smaller than the AlphaTestReference make the Surface transparent.
 
-- **`$ReceiveFlashlight`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+- **`$ReceiveProjectedTextures`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not the Material should be able to receive/render projected Textures.  
 Some Shaders will force this, usually when they are incapable of receiving them.
+
+- **`$ProjectedTextureNoLambert`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
+Material using this Parameter will not have a N.L Term for Projected Textures. Allows Shadows to render onto the backfaces. This is only really useful for flat Geometry with $NoCull.
 
 - **`$AllowDiffuseModulation`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
 Whether or not $Color2 (And thus RenderColor) should affect the Material.
@@ -72,13 +75,13 @@ Whether the Material *shouldn't* render. This is an alternate Version to the $No
 Whether or not the Keyword from the lux_debug_material ConVar matched with the MaterialName. Debugging Parameter.
 
 - **`$DesaturateWithBaseAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-If used, the $BaseTexture's Alpha Channel will be used as a Mask to de-saturate the $BaseTexture's Color. 1.0 will result in 0% Saturation.
+If used, the $BaseTexture's Alpha Channel will be used as a Mask to desaturate the $BaseTexture's Color. 1.0 will result in 0% Saturation.
 
 - **`$BlendTintByBaseAlpha`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Use the base alpha to blend in the $color modulation.
+Use the BaseTextures Alpha Channel to blend in Tint Parameters.
 
 - **`$BlendTintColorOverBase`** &nbsp;&nbsp;&nbsp;&nbsp;[Float]  
-Blend between tint acting as a multiplication versus a replace, requires $blendtintbybasealpha.
+Blend between Tint acting as a Multiplier versus a Replacement, requires $BlendTintByBaseAlpha.
 
 - **`$Detail`** &nbsp;&nbsp;&nbsp;&nbsp;[Texture]  
 [RGB or RGBA] Detail Texture (See VDC for more Information).
@@ -259,13 +262,13 @@ Sets the static wind Values used by $treeswaystatic
 Linear Tint Multiplier specific to HDR.
 
 - **`$GammaColorRead`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Disables SRGB conversion of Color Texture read.
+Disables SRGB Conversions of the $BaseTexture when reading.
 
 - **`$LinearWrite`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Disables SRGB conversion of Shader Results.
+Disables SRGB Conversions when writing Results.
 
 - **`$SeparateDetailUVs`** &nbsp;&nbsp;&nbsp;&nbsp;[Boolean]  
-Uses TexCoord1 for the DetailTexture instead of TexCoord0 like other Textures. Only works with MeshBuilder Meshes.
+Make $Detail use TexCoord1. Only works with MeshBuilder Meshes.
 
 - **`$DepthBlend`** &nbsp;&nbsp;&nbsp;&nbsp;[Integer]  
 (FALLBACK) This Parameter will cause the Shader to fallback to LUX_DepthBlendGeneric.
