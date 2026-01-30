@@ -7,8 +7,8 @@ This would be correct on other Shaders. But not for this one.<br>
 DestAlpha should be the Opacity Value of the BaseTexture, used for Alphatesting.<br>
 By accounting for this, LUX solves the Issue of Decals underwater not looking correct.<br>
 
-[Stock](Images\DecalModulateWaterFog_Stock)
-[LUX](Images\DecalModulateWaterFog_LUX)
+[Stock](Images\DecalModulateWaterFog_Stock.jpg)
+[LUX](Images\DecalModulateWaterFog_LUX.jpg)
 
 ### Cubemaps
 
