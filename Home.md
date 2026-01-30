@@ -27,19 +27,16 @@ TODO : UNUSUARIO2
 This doesn't cover Everything LUX has to offer in Terms of Functionality.<br>
 But it's a good Start and shows some of the more complicated Features.<br>
 
-TODO : Shiro  
-See [Notable Features Page]()
+See [Notable Features Page](https://github.com/LUX-Shaders-Team/LUX-Shaders/wiki/Features)
 
 ### Common Issues
 
-See [Common Issues]()
+See [Common Issues](CommonIssues)
 
 ### Debugging Methods in LUX
 
-TODO : Shiro  
-See [Debugging on LUX]()
+See [Debugging on LUX](DebuggingMethods)
 
 ### Writing new Shaders on LUX
 
-TODO : Shiro  
-See [Writing a new Shader on LUX]()
+See [Writing a new Shader on LUX](WritingShadersOnLux)
