@@ -1,5 +1,9 @@
-## ADD THE LUX LOGO HERE!
 
+<img src="https://github.com/user-attachments/assets/baa74c07-c669-4d25-82f0-01201567808e"
+     alt="lux_logo"
+     width="800">
+
+--- 
 LUX is a Shader Modifaction for the [Source Engine](developer.valvesoftware.com/wiki/Source)<br>
 It serves as a drop-in Replacement for the MaterialSystem Folder.<br>
 
